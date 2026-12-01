@@ -8,3 +8,26 @@ typedef struct Chainon{
 } Chainon;
 
 typedef Chainon* PChainon;   
+
+#ifndef AGE_DATA_H
+#define AGE_DATA_H
+
+PChainon creerChainon(int age);
+
+PChainon chargerChainon(PChainon tete, FILE* f);
+
+PChainon rechercherChainon(PChainon tete, int age, int* n);
+
+float pourcentage(int partie, int total);
+
+int effectif(PChainon p, int filtre1, int filtre2);
+
+void afficherChainon(PChainon tete, int filtre1, int filtre2);
+
+void menuAgeData(PChainon tete);
+
+void libererListe(PChainon tete);
+
+int ageData(char nomFichier[]);
+
+#endif
