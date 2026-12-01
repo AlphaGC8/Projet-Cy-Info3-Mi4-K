@@ -12,6 +12,16 @@ typedef Chainon* PChainon;
 #ifndef AGE_DATA_H
 #define AGE_DATA_H
 
+#include <stdio.h>
+
+typedef struct Chainon{
+    int age;
+    int nb[2][3];
+    struct Chainon* suivant;
+} Chainon;
+
+typedef Chainon* PChainon;
+
 PChainon creerChainon(int age);
 
 PChainon chargerChainon(PChainon tete, FILE* f);
