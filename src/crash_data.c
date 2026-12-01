@@ -35,7 +35,7 @@ AVL* rotationDroite(AVL* a){
     a->fg = pivot->fd;
     pivot->fd = a;
 
-    a->eq = eq_a + min(eq_p, 0)- 1;
+    a->eq = eq_a - min(eq_p, 0) + 1;
     pivot->eq = max3(eq_a + 2, eq_a - eq_p + 2, eq_p + 1);
 
     return pivot;
