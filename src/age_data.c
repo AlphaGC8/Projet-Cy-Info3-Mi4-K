@@ -82,7 +82,7 @@ float pourcentage(int partie, int total){
 }
 
 void afficherChainon(PChainon tete, int flitre1, int filtre2){
-      PChainon p = tete;
+   PChainon p = tete;
    int total = 0;
    int nombre;
    float pourcent;
