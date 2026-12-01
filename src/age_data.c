@@ -7,9 +7,10 @@
 PChainon creerChainon(int age){
      Chainon* nouv = malloc(sizeof(Chainon));
      
-     if(nouv==NULL){
-        exit(1);
-     }
+    if(nouv == NULL){
+    printf("Erreur d'allocation memoire\n");
+    exit(1);
+    }
      nouv->age = age;
      nouv->suivant = NULL;
      
@@ -243,10 +244,5 @@ int ageData(char nomFichier[]){
 
     libererListe(tete);
 
-    return 0;
-}
-
-main(int argc, char ** argv){
-      FILE * f = fopen(argv[1], "r");
     return 0;
 }
