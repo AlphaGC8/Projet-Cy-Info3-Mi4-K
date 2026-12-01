@@ -1,10 +1,9 @@
 #include "../include/crash_data.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-AVL* creerAVL(int id){
-    AVL* nouv = (AVL*)malloc(sizeof(AVL));
+AvlColision* creerAVL(int id){
+    AvlColision* nouv = (AvlColision*)malloc(sizeof(AvlColision));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
     nouv->id_colision = id;
@@ -15,8 +14,8 @@ AVL* creerAVL(int id){
     return nouv;
 }
 
-AVL* rotationGauche(AVL* a){
-    AVL* pivot = a->fd;
+AvlColision* rotationGauche(AvlColision* a){
+    AvlColision* pivot = a->fd;
     int eq_a = a->eq, eq_p = pivot->eq;
 
     a->fd = pivot->fg;
@@ -28,8 +27,8 @@ AVL* rotationGauche(AVL* a){
     return pivot;
 }
 
-AVL* rotationDroite(AVL* a){
-    AVL* pivot = a->fg;
+AvlColision* rotationDroite(AvlColision* a){
+    AvlColision* pivot = a->fg;
     int eq_a = a->eq, eq_p = pivot->eq;
 
     a->fg = pivot->fd;
@@ -41,17 +40,17 @@ AVL* rotationDroite(AVL* a){
     return pivot;
 }
 
-AVL* doubleGauche(AVL* a){
+AvlColision* doubleGauche(AvlColision* a){
     a->fd = rotationDroite(a->fd);
     return rotationGauche(a);
 }
 
-AVL* doubleDroite(AVL* a){
+AvlColision* doubleDroite(AvlColision* a){
     a->fg = rotationGauche(a->fg);
     return rotationDroite(a);
 }
 
-AVL* equilibrerAVL(AVL* a){
+AvlColision* equilibrerAVL(AvlColision* a){
     if(a->eq >= 2){
         if(a->fd->eq >= 0){
             return rotationGauche(a);
@@ -72,7 +71,7 @@ AVL* equilibrerAVL(AVL* a){
     return a;
 }
 
-AVL* insertionAVL(AVL* a, int e, int *h){
+AvlColision* insertionAVL(AvlColision* a, int e, int *h){
     if(a == NULL){
         *h = 1;
         return creerAVL(e);
@@ -95,6 +94,7 @@ AVL* insertionAVL(AVL* a, int e, int *h){
     }
 }
 
+AvlColision* afficherAVL(AvlColision* a,)
 
 main(){
     return 0;
