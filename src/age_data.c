@@ -75,6 +75,9 @@ PChainon rechercherChainon(PChainon tete, int age, int* n){
 }
 
 float pourcentage(int partie, int total){
+      if(total == 0){
+            return 0;
+      }   
       return ((float) partie / total)*100;
 }
 
