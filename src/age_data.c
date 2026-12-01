@@ -81,14 +81,26 @@ float pourcentage(int partie, int total){
       return ((float) partie / total)*100;
 }
 
-void afficherChainon(PChainon tete, int flitre1, int filtre2){
+int effectif(PChainon p, int filtre1, int filtre2){
+      int nb = 0;
+      for(int i = 0; i<2;i++){
+         for(int j =0; j<3;j++){
+            if((i == filtre1 - 1 || filtre1 == 0) && (j == filtre2 -1 || filtre2 == 0)){
+               nb += p->nb[i][j];
+            }
+         }
+      }   
+      return nb;
+}
+
+void afficherChainon(PChainon tete, int filtre1, int filtre2){
    PChainon p = tete;
    int total = 0;
    int nombre;
    float pourcent;
    //calcul de l'effectif total
    while( p != NULL){
-         total += effectif(p, filtre 1, filtre 2);
+         total += effectif(p, filtre1, filtre2);
            p = p->suivant;
    }
    if (total==0){
@@ -97,16 +109,16 @@ void afficherChainon(PChainon tete, int flitre1, int filtre2){
    }
    //retour au debut de la liste
     p = tete;
-   //affichage des statistiques par age
+   //affichage des pourcentages
    while( p!= NULL){
-        nombre = effectif(p, filtre 1, filtre 2);
-        pourcent = pourcentage( nombre, total);
+        nombre = effectif(p, filtre1, filtre2);
+        pourcent = pourcentage(nombre, total);
         printf("Pour %d an(s) : %.2f %%|", p->age, pourcent);
-        for(int i= 0; i<(int)(pourcent * 2); i++){
+        for(int i= 0; i<(int)(pourcent * 10); i++){
            printf("#");
         }
       printf("\n");
-      p=p->suivant;
+      p = p->suivant;
    }  
       
 }
