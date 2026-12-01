@@ -29,7 +29,8 @@ PChainon chargerChainon(PChainon tete, FILE * f){
       int naissance;
       int tmp2;
       int n;
-
+      char ligne[256];
+      fgets(ligne, sizeof(ligne),f);
       while(fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &tmp2, &tmp2, &tmp2, &role, &tmp2, &genre, &naissance, &tmp2)==9){
             if((genre == 1 || genre == 2) && (role >=1 && role <= 3) && (naissance > 0 && naissance <= annee)){
                   int age = annee - naissance;
@@ -124,7 +125,66 @@ void afficherChainon(PChainon tete, int filtre1, int filtre2){
 }
 
 //Repris du projet de Preing1
-// --- LECTURE D'UNE TOUCHE AU MENU ---
+//
+                break;
+
+            case '3':
+
+                printf("\n0 - Tous les genres\n");
+                printf("1 - Hommes\n");
+                printf("2 - Femmes\n");
+
+                filtre1 = lire_touche() - '0';
+
+                printf("\n0 - Tous les roles\n");
+                printf("1 - Conducteurs\n");
+                printf("2 - Passagers\n");
+                printf("3 - Pietons\n");
+
+                filtre2 = lire_touche() - '0';
+
+                if(filtre1 >= 0 && filtre1 <= 2 &&
+                   filtre2 >= 0 && filtre2 <= 3){
+
+                    afficherChainon(tete, filtre1, filtre2);
+                }
+                else{
+                    printf("Filtres invalides\n");
+                }
+
+                break;
+
+            case '0':
+                printf("Fin de AGE_DATA\n");
+                break;
+
+            default:
+                printf("Choix invalide\n");
+        }
+
+    }while(choix != '0');
+}
+
+void libererListe(PChainon tete){
+
+    PChainon p;
+
+    while(tete != NULL){
+
+        p = tete->suivant;
+
+        free(tete);
+
+        tete = p;
+    }
+}
+
+
+main(int argc, char ** argv){
+      FILE * f = fopen(argv[1], "r");
+    return 0;
+}
+ --- LECTURE D'UNE TOUCHE AU MENU ---
 // Utilise fgets (pas _getch) car ici on veut que l'utilisateur voie ce qu'il tape
 static char lire_touche(void) {
     char buf[8];
@@ -133,6 +193,118 @@ static char lire_touche(void) {
     return buf[0];   // on ne garde que le premier caractère saisi
 }
 
+void menuAgeData(PChainon tete){
+
+    char choix;
+    int filtre1, filtre2;
+
+    do{
+
+        printf("\n===== AGE DATA =====\n");
+        printf("1 - Statistiques par genre\n");
+        printf("2 - Statistiques par role\n");
+        printf("3 - Statistiques avec filtres\n");
+        printf("0 - Quitter\n");
+
+        choix = lire_touche();
+
+        switch(choix){
+
+            case '1':
+
+                printf("\nHommes :\n");
+                afficherChainon(tete, 1, 0);
+
+                printf("\nFemmes :\n");
+                afficherChainon(tete, 2, 0);
+
+                break;
+
+            case '2':
+
+                printf("\nConducteurs :\n");
+                afficherChainon(tete, 0, 1);
+
+                printf("\nPassagers :\n");
+                afficherChainon(tete, 0, 2);
+
+                printf("\nPietons :\n");
+                afficherChainon(tete, 0, 3);
+
+                break;
+
+            case '3':
+
+                printf("\n0 - Tous les genres\n");
+                printf("1 - Hommes\n");
+                printf("2 - Femmes\n");
+
+                filtre1 = lire_touche() - '0';
+
+                printf("\n0 - Tous les roles\n");
+                printf("1 - Conducteurs\n");
+                printf("2 - Passagers\n");
+                printf("3 - Pietons\n");
+
+                filtre2 = lire_touche() - '0';
+
+                if(filtre1 >= 0 && filtre1 <= 2 &&
+                   filtre2 >= 0 && filtre2 <= 3){
+
+                    afficherChainon(tete, filtre1, filtre2);
+                }
+                else{
+                    printf("Filtres invalides\n");
+                }
+
+                break;
+
+            case '0':
+                printf("Fin de AGE_DATA\n");
+                break;
+
+            default:
+                printf("Choix invalide\n");
+        }
+
+    }while(choix != '0');
+}
+
+void libererListe(PChainon tete){
+
+    PChainon p;
+
+    while(tete != NULL){
+
+        p = tete->suivant;
+
+        free(tete);
+
+        tete = p;
+    }
+}
+
+int ageData(char nomFichier[]){
+
+    FILE* f = fopen(nomFichier, "r");
+
+    if(f == NULL){
+        printf("Erreur d'ouverture du fichier\n");
+        return 1;
+    }
+
+    PChainon tete = NULL;
+
+    tete = chargerChainon(tete, f);
+
+    fclose(f);
+
+    menuAgeData(tete);
+
+    libererListe(tete);
+
+    return 0;
+}
 
 main(int argc, char ** argv){
       FILE * f = fopen(argv[1], "r");
