@@ -82,9 +82,32 @@ float pourcentage(int partie, int total){
 }
 
 void afficherChainon(PChainon tete, int flitre1, int filtre2){
-      
-      printf("Pour %d an(s) :\n", tete);
-      printf(" - ");
+      PChainon p = tete;
+   int total = 0;
+   int nombre;
+   float pourcent;
+   //calcul de l'effectif total
+   while( p != NULL){
+         total += effectif(p, filtre 1, filtre 2);
+           p = p->suivant;
+   }
+   if (total==0){
+        printf("Aucune personne correspondante\n");
+           return;
+   }
+   //retour au debut de la liste
+    p = tete;
+   //affichage des statistiques par age
+   while( p!= NULL){
+        nombre = effectif(p, filtre 1, filtre 2);
+        pourcent = pourcentage( nombre, total);
+        printf("Pour %d an(s) : %.2f %%|", p->age, pourcent);
+        for(int i= 0; i<(int)(pourcent * 2); i++){
+           printf("#");
+        }
+      printf("\n");
+      p=p->suivant;
+   }  
       
 }
 
