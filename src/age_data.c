@@ -124,67 +124,7 @@ void afficherChainon(PChainon tete, int filtre1, int filtre2){
       
 }
 
-//Repris du projet de Preing1
-//
-                break;
-
-            case '3':
-
-                printf("\n0 - Tous les genres\n");
-                printf("1 - Hommes\n");
-                printf("2 - Femmes\n");
-
-                filtre1 = lire_touche() - '0';
-
-                printf("\n0 - Tous les roles\n");
-                printf("1 - Conducteurs\n");
-                printf("2 - Passagers\n");
-                printf("3 - Pietons\n");
-
-                filtre2 = lire_touche() - '0';
-
-                if(filtre1 >= 0 && filtre1 <= 2 &&
-                   filtre2 >= 0 && filtre2 <= 3){
-
-                    afficherChainon(tete, filtre1, filtre2);
-                }
-                else{
-                    printf("Filtres invalides\n");
-                }
-
-                break;
-
-            case '0':
-                printf("Fin de AGE_DATA\n");
-                break;
-
-            default:
-                printf("Choix invalide\n");
-        }
-
-    }while(choix != '0');
-}
-
-void libererListe(PChainon tete){
-
-    PChainon p;
-
-    while(tete != NULL){
-
-        p = tete->suivant;
-
-        free(tete);
-
-        tete = p;
-    }
-}
-
-
-main(int argc, char ** argv){
-      FILE * f = fopen(argv[1], "r");
-    return 0;
-}
- --- LECTURE D'UNE TOUCHE AU MENU ---
+//reprise de sujet de Ping1
 // Utilise fgets (pas _getch) car ici on veut que l'utilisateur voie ce qu'il tape
 static char lire_touche(void) {
     char buf[8];
