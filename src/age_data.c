@@ -34,12 +34,6 @@ PChainon chargerChainon(PChainon tete, FILE* f){
     int lecture;
     char ligne[256];
 
-
-    if((genre == 1 || genre == 2) &&
-   (role >= 1 && role <= 3) &&
-   (annee >= 2005 && annee <= 2024) &&
-   (naissance > 0 && naissance <= annee)){
-       
     // Ignorer la ligne des titres
     if(fgets(ligne, sizeof(ligne), f) == NULL){
         printf("Erreur : fichier vide ou illisible\n");
@@ -50,8 +44,10 @@ PChainon chargerChainon(PChainon tete, FILE* f){
           &annee, &tmp2, &tmp2, &tmp2, &role,
           &tmp2, &genre, &naissance, &tmp2)) == 9){
 
+        // Verification des donnees
         if((genre == 1 || genre == 2) &&
            (role >= 1 && role <= 3) &&
+           (annee >= 2005 && annee <= 2024) &&
            (naissance > 0 && naissance <= annee)){
 
             int age = annee - naissance;
@@ -85,6 +81,7 @@ PChainon chargerChainon(PChainon tete, FILE* f){
 
     return tete;
 }
+
 
 PChainon rechercherChainon(PChainon tete, int age, int* n){
       PChainon p = tete;
