@@ -142,23 +142,31 @@ void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
 
 //reprise de sujet de Ping1
 // Utilise fgets (pas _getch) car ici on veut que l'utilisateur voie ce qu'il tape
-static char lire_touche(void) {
+static char lire_touche(void){
+
     char buf[8];
+
     printf("\nEntrez votre choix : ");
-    if (fgets(buf, sizeof(buf), stdin) == NULL) return '0';
-    return buf[0];   // on ne garde que le premier caractère saisi
+
+    if(fgets(buf, sizeof(buf), stdin) == NULL){
+        return '0';
+    }
+
+    if(strchr(buf, '\n') == NULL && !feof(stdin)){
+        vide_buffer();
+        return '?';
+    }
+
+    if(buf[0] == '\n' ||
+       (buf[1] != '\n' && buf[1] != '\0')){
+        return '?';
+    }
+
+    return buf[0];
 }
 
-void menuAgeData(PChainon tete){
 
-    char choix;
-    int filtre1, filtre2;
-    int ecart;
-    char ligne[32];
-
-    printf("Entrez l'ecart d'age : ");
-
-    void menuAgeData(PChainon tete){
+ void menuAgeData(PChainon tete){
 
     char choix;
     int filtre1, filtre2;
