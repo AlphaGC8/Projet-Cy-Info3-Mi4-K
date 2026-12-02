@@ -153,6 +153,15 @@ void menuAgeData(PChainon tete){
 
     char choix;
     int filtre1, filtre2;
+    int ecart;
+    char ligne[32];
+
+    printf("Entrez l'ecart d'age : ");
+
+    if(fgets(ligne, sizeof(ligne), stdin)==NULL || sscanf(ligne, "%d", &ecart) != 1 || ecart <= 0){
+        printf("Ecart invalide\n");
+        return;
+    }
 
     do{
 
@@ -169,23 +178,23 @@ void menuAgeData(PChainon tete){
             case '1':
 
                 printf("\nHommes :\n");
-                afficherChainon(tete, 1, 0);
+                afficherChainon(tete, 1, 0, ecart);
 
                 printf("\nFemmes :\n");
-                afficherChainon(tete, 2, 0);
+                afficherChainon(tete, 2, 0, ecart);
 
                 break;
 
             case '2':
 
                 printf("\nConducteurs :\n");
-                afficherChainon(tete, 0, 1);
+                afficherChainon(tete, 0, 1, ecart);
 
                 printf("\nPassagers :\n");
-                afficherChainon(tete, 0, 2);
+                afficherChainon(tete, 0, 2, ecart);
 
                 printf("\nPietons :\n");
-                afficherChainon(tete, 0, 3);
+                afficherChainon(tete, 0, 3, ecart);
 
                 break;
 
@@ -207,7 +216,7 @@ void menuAgeData(PChainon tete){
                 if(filtre1 >= 0 && filtre1 <= 2 &&
                    filtre2 >= 0 && filtre2 <= 3){
 
-                    afficherChainon(tete, filtre1, filtre2);
+                    afficherChainon(tete, filtre1, filtre2, ecart);
                 }
                 else{
                     printf("Filtres invalides\n");
@@ -226,6 +235,7 @@ void menuAgeData(PChainon tete){
     }while(choix != '0');
 }
 
+
 void libererListe(PChainon tete){
 
     PChainon p;
@@ -238,10 +248,6 @@ void libererListe(PChainon tete){
 
         tete = p;
     }
-}
-
-void vide_buffer(void){
-	while(getchar()!= '\n');
 }
 
 int ageData(char nomFichier[]){
