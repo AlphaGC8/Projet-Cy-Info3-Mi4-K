@@ -48,7 +48,8 @@ PChainon chargerChainon(PChainon tete, FILE* f){
         if((genre == 1 || genre == 2) &&
            (role >= 1 && role <= 3) &&
            (annee >= 2005 && annee <= 2024) &&
-           (naissance > 0 && naissance <= annee)){
+           (naissance > 0 && naissance <= annee) &&
+           (annee - naissance <= 130)){
 
             int age = annee - naissance;
 
