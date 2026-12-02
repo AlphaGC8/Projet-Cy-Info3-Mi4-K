@@ -240,6 +240,10 @@ void libererListe(PChainon tete){
     }
 }
 
+void vide_buffer(void){
+	while(getchar()!= '\n');
+}
+
 int ageData(char nomFichier[]){
 
     FILE* f = fopen(nomFichier, "r");
