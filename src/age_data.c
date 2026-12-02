@@ -301,6 +301,20 @@ static char lire_touche(void){
     }while(choix != '0');
 }
 
+void libererListe(PChainon tete){
+
+    PChainon p;
+
+    while(tete != NULL){
+
+        p = tete->suivant;
+
+        free(tete);
+
+        tete = p;
+    }
+}
+
 
 void vide_buffer(void){
     int c;
