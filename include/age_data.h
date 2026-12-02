@@ -32,7 +32,7 @@ float pourcentage(int partie, int total);
 
 int effectif(PChainon p, int filtre1, int filtre2);
 
-void afficherChainon(PChainon tete, int filtre1, int filtre2);
+void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart);
 
 void menuAgeData(PChainon tete);
 
