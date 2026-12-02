@@ -24,7 +24,6 @@ typedef struct AvlColision{
     struct avl *fd;
 }AvlColision;
 
-
 AvlColision* creerAVL(double id);
 
 AvlColision*rotationDroite(AvlColision* a);
