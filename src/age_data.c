@@ -23,36 +23,61 @@ PChainon creerChainon(int age){
      return nouv;
 }              
 
-PChainon chargerChainon(PChainon tete, FILE * f){
-      int annee;
-      int role;
-      int genre;
-      int naissance;
-      int tmp2;
-      int n;
-      char ligne[256];
-      fgets(ligne, sizeof(ligne),f);
-      while(fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &tmp2, &tmp2, &tmp2, &role, &tmp2, &genre, &naissance, &tmp2)==9){
-            if((genre == 1 || genre == 2) && (role >=1 && role <= 3) && (naissance > 0 && naissance <= annee)){
-                  int age = annee - naissance;
-                  PChainon p = rechercherChainon(tete, age, &n);
+PChainon chargerChainon(PChainon tete, FILE* f){
 
-                        if(n == 0){
-                              PChainon nouv = creerChainon(age);
-                              if(p == NULL){
-                                    nouv->suivant = tete;
-                                    tete = nouv;
-                              }
-                              else{
-                                    nouv->suivant = p->suivant;
-                                    p->suivant = nouv;
-                              }
-                              p = nouv;
-                        }
-                        p->nb[genre - 1][role - 1]++;
+    int annee;
+    int role;
+    int genre;
+    int naissance;
+    int tmp2;
+    int n;
+    int lecture;
+    char ligne[256];
+
+    // Ignorer la ligne des titres
+    if(fgets(ligne, sizeof(ligne), f) == NULL){
+        printf("Erreur : fichier vide ou illisible\n");
+        exit(1);
+    }
+
+    while((lecture = fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
+          &annee, &tmp2, &tmp2, &tmp2, &role,
+          &tmp2, &genre, &naissance, &tmp2)) == 9){
+
+        if((genre == 1 || genre == 2) &&
+           (role >= 1 && role <= 3) &&
+           (naissance > 0 && naissance <= annee)){
+
+            int age = annee - naissance;
+
+            PChainon p = rechercherChainon(tete, age, &n);
+
+            if(n == 0){
+
+                PChainon nouv = creerChainon(age);
+
+                if(p == NULL){
+                    nouv->suivant = tete;
+                    tete = nouv;
+                }
+                else{
+                    nouv->suivant = p->suivant;
+                    p->suivant = nouv;
+                }
+
+                p = nouv;
             }
-      }
-      return tete;
+
+            p->nb[genre - 1][role - 1]++;
+        }
+    }
+
+    if(lecture != EOF || ferror(f)){
+        printf("Erreur de lecture du fichier CSV\n");
+        exit(1);
+    }
+
+    return tete;
 }
 
 PChainon rechercherChainon(PChainon tete, int age, int* n){
@@ -237,12 +262,22 @@ static char lire_touche(void){
 
                 filtre1 = lire_touche() - '0';
 
+                // Verification de la fin de saisie
+                if(feof(stdin)){
+                    return;
+                }
+
                 printf("\n0 - Tous les roles\n");
                 printf("1 - Conducteurs\n");
                 printf("2 - Passagers\n");
                 printf("3 - Pietons\n");
 
                 filtre2 = lire_touche() - '0';
+
+                // Verification de la fin de saisie
+                if(feof(stdin)){
+                    return;
+                }
 
                 if(filtre1 >= 0 && filtre1 <= 2 &&
                    filtre2 >= 0 && filtre2 <= 3){
@@ -264,21 +299,6 @@ static char lire_touche(void){
         }
 
     }while(choix != '0');
-}
-
-
-void libererListe(PChainon tete){
-
-    PChainon p;
-
-    while(tete != NULL){
-
-        p = tete->suivant;
-
-        free(tete);
-
-        tete = p;
-    }
 }
 
 
