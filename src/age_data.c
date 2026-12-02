@@ -95,34 +95,49 @@ int effectif(PChainon p, int filtre1, int filtre2){
       return nb;
 }
 
-void afficherChainon(PChainon tete, int filtre1, int filtre2){
+void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
    PChainon p = tete;
    int total = 0;
+   int m = 0;
    int nombre;
+   int fin;
    float pourcent;
+
+   if(ecart<=0){
+      printf("Ecart invalide\n");
+      return;
+   }   
    //calcul de l'effectif total
-   while( p != NULL){
+   while(p != NULL){
          total += effectif(p, filtre1, filtre2);
+           m = p->age;
            p = p->suivant;
    }
    if (total==0){
         printf("Aucune personne correspondante\n");
            return;
    }
+     printf("Effectif total : %d\n", total);
    //retour au debut de la liste
     p = tete;
-   //affichage des pourcentages
-   while( p!= NULL){
-        nombre = effectif(p, filtre1, filtre2);
-        pourcent = pourcentage(nombre, total);
-        printf("Pour %d an(s) : %.2f %%|", p->age, pourcent);
-        for(int i= 0; i<(int)(pourcent * 10); i++){
-           printf("#");
-        }
+   //parcours des tranches d'age
+   for(int debut = 0; debut<=m; debut += ecart){
+        fin = debut + ecart - 1;
+      if(fin > m){
+         fin = m;
+      }
+      nombre = 0;
+      while(p != NULL && p->age <= fin){
+         nombre += effectif(p, filtre1, filtre2);
+         p = p->suivant;
+      }
+      pourcent = pourcentage(nombre, total);
+      printf("%3d - %3d ans : %6.2f %% ", debut, fin, pourcent);
+      for(int i=0; i<(int)(pourcent/2); i++){
+         printf("#");
+      }
       printf("\n");
-      p = p->suivant;
-   }  
-      
+   }
 }
 
 //reprise de sujet de Ping1
