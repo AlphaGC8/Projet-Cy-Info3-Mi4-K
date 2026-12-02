@@ -23,37 +23,65 @@ PChainon creerChainon(int age){
      return nouv;
 }              
 
-PChainon chargerChainon(PChainon tete, FILE * f){
-      int annee;
-      int role;
-      int genre;
-      int naissance;
-      int tmp2;
-      int n;
-      char ligne[256];
-      fgets(ligne, sizeof(ligne),f);
-      while(fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &tmp2, &tmp2, &tmp2, &role, &tmp2, &genre, &naissance, &tmp2)==9){
-            if((genre == 1 || genre == 2) && (role >=1 && role <= 3) && (naissance > 0 && naissance <= annee)){
-                  int age = annee - naissance;
-                  PChainon p = rechercherChainon(tete, age, &n);
+PChainon chargerChainon(PChainon tete, FILE* f){
 
-                        if(n == 0){
-                              PChainon nouv = creerChainon(age);
-                              if(p == NULL){
-                                    nouv->suivant = tete;
-                                    tete = nouv;
-                              }
-                              else{
-                                    nouv->suivant = p->suivant;
-                                    p->suivant = nouv;
-                              }
-                              p = nouv;
-                        }
-                        p->nb[genre - 1][role - 1]++;
+    int annee;
+    int role;
+    int genre;
+    int naissance;
+    int tmp2;
+    int n;
+    int lecture;
+    char ligne[256];
+
+    // Ignorer la ligne des titres
+    if(fgets(ligne, sizeof(ligne), f) == NULL){
+        printf("Erreur : fichier vide ou illisible\n");
+        exit(1);
+    }
+
+    while((lecture = fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
+          &annee, &tmp2, &tmp2, &tmp2, &role,
+          &tmp2, &genre, &naissance, &tmp2)) == 9){
+
+        // Verification des donnees
+        if((genre == 1 || genre == 2) &&
+           (role >= 1 && role <= 3) &&
+           (annee >= 2005 && annee <= 2024) &&
+           (naissance > 0 && naissance <= annee)){
+
+            int age = annee - naissance;
+
+            PChainon p = rechercherChainon(tete, age, &n);
+
+            if(n == 0){
+
+                PChainon nouv = creerChainon(age);
+
+                if(p == NULL){
+                    nouv->suivant = tete;
+                    tete = nouv;
+                }
+                else{
+                    nouv->suivant = p->suivant;
+                    p->suivant = nouv;
+                }
+
+                p = nouv;
             }
-      }
-      return tete;
+
+            p->nb[genre - 1][role - 1]++;
+        }
+    }
+
+    if(lecture != EOF || ferror(f)){
+        printf("Erreur de lecture du fichier CSV\n");
+        exit(1);
+    }
+
+    return tete;
 }
+
 
 PChainon rechercherChainon(PChainon tete, int age, int* n){
       PChainon p = tete;
@@ -95,49 +123,103 @@ int effectif(PChainon p, int filtre1, int filtre2){
       return nb;
 }
 
-void afficherChainon(PChainon tete, int filtre1, int filtre2){
+void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
    PChainon p = tete;
    int total = 0;
+   int m = 0;
    int nombre;
+   int fin;
    float pourcent;
+
+   if(ecart<=0){
+      printf("Ecart invalide\n");
+      return;
+   }   
    //calcul de l'effectif total
-   while( p != NULL){
+   while(p != NULL){
          total += effectif(p, filtre1, filtre2);
+           m = p->age;
            p = p->suivant;
    }
    if (total==0){
         printf("Aucune personne correspondante\n");
            return;
    }
+     printf("Effectif total : %d\n", total);
    //retour au debut de la liste
     p = tete;
-   //affichage des pourcentages
-   while( p!= NULL){
-        nombre = effectif(p, filtre1, filtre2);
-        pourcent = pourcentage(nombre, total);
-        printf("Pour %d an(s) : %.2f %%|", p->age, pourcent);
-        for(int i= 0; i<(int)(pourcent * 10); i++){
-           printf("#");
-        }
+   //parcours des tranches d'age
+   for(int debut = 0; debut<=m; debut += ecart){
+        fin = debut + ecart - 1;
+      if(fin > m){
+         fin = m;
+      }
+      nombre = 0;
+      while(p != NULL && p->age <= fin){
+         nombre += effectif(p, filtre1, filtre2);
+         p = p->suivant;
+      }
+      pourcent = pourcentage(nombre, total);
+      printf("%3d - %3d ans : %6.2f %% ", debut, fin, pourcent);
+      for(int i=0; i<(int)(pourcent/2); i++){
+         printf("#");
+      }
       printf("\n");
-      p = p->suivant;
-   }  
-      
+   }
 }
 
 //reprise de sujet de Ping1
 // Utilise fgets (pas _getch) car ici on veut que l'utilisateur voie ce qu'il tape
-static char lire_touche(void) {
+static char lire_touche(void){
+
     char buf[8];
+
     printf("\nEntrez votre choix : ");
-    if (fgets(buf, sizeof(buf), stdin) == NULL) return '0';
-    return buf[0];   // on ne garde que le premier caractère saisi
+
+    if(fgets(buf, sizeof(buf), stdin) == NULL){
+        return '0';
+    }
+
+    if(strchr(buf, '\n') == NULL && !feof(stdin)){
+        vide_buffer();
+        return '?';
+    }
+
+    if(buf[0] == '\n' ||
+       (buf[1] != '\n' && buf[1] != '\0')){
+        return '?';
+    }
+
+    return buf[0];
 }
 
-void menuAgeData(PChainon tete){
+
+ void menuAgeData(PChainon tete){
 
     char choix;
     int filtre1, filtre2;
+    int ecart;
+    int c;
+
+    do {
+       printf("Entrez l'ecart d'age : ");
+       if(scanf("%4d", &ecart) != 1){
+        vide_buffer();
+        printf("Ecart invalide\n");
+    } while (ecart<0 || ecart>200);
+
+    c = getchar();
+
+    if(c != '\n' && c != EOF){
+        vide_buffer();
+        printf("Ecart invalide\n");
+        return;
+    }
+
+    if(ecart <= 0){
+        printf("Ecart invalide\n");
+        return;
+    }
 
     do{
 
@@ -154,23 +236,23 @@ void menuAgeData(PChainon tete){
             case '1':
 
                 printf("\nHommes :\n");
-                afficherChainon(tete, 1, 0);
+                afficherChainon(tete, 1, 0, ecart);
 
                 printf("\nFemmes :\n");
-                afficherChainon(tete, 2, 0);
+                afficherChainon(tete, 2, 0, ecart);
 
                 break;
 
             case '2':
 
                 printf("\nConducteurs :\n");
-                afficherChainon(tete, 0, 1);
+                afficherChainon(tete, 0, 1, ecart);
 
                 printf("\nPassagers :\n");
-                afficherChainon(tete, 0, 2);
+                afficherChainon(tete, 0, 2, ecart);
 
                 printf("\nPietons :\n");
-                afficherChainon(tete, 0, 3);
+                afficherChainon(tete, 0, 3, ecart);
 
                 break;
 
@@ -182,6 +264,11 @@ void menuAgeData(PChainon tete){
 
                 filtre1 = lire_touche() - '0';
 
+                // Verification de la fin de saisie
+                if(feof(stdin)){
+                    return;
+                }
+
                 printf("\n0 - Tous les roles\n");
                 printf("1 - Conducteurs\n");
                 printf("2 - Passagers\n");
@@ -189,10 +276,15 @@ void menuAgeData(PChainon tete){
 
                 filtre2 = lire_touche() - '0';
 
+                // Verification de la fin de saisie
+                if(feof(stdin)){
+                    return;
+                }
+
                 if(filtre1 >= 0 && filtre1 <= 2 &&
                    filtre2 >= 0 && filtre2 <= 3){
 
-                    afficherChainon(tete, filtre1, filtre2);
+                    afficherChainon(tete, filtre1, filtre2, ecart);
                 }
                 else{
                     printf("Filtres invalides\n");
@@ -224,6 +316,15 @@ void libererListe(PChainon tete){
         tete = p;
     }
 }
+
+
+void vide_buffer(void){
+    int c;
+
+    while((c = getchar()) != '\n' && c != EOF){
+    }
+}
+
 
 int ageData(char nomFichier[]){
 
