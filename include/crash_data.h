@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define CALCUL_ID 100000000.0
+
 typedef struct ChainonVictime{
     int type;
     int genre;
@@ -13,18 +15,18 @@ typedef struct ChainonVehicule{
     int vehicule_id;
     int trajet;
     ChainonVictime *tete; 
-    struct vehicule *suivant;
+    struct  ChainonVehicule *suivant;
 }ChainonVehicule;
 
 typedef struct AvlColision{
     double id_colision;
     int eq;
     ChainonVehicule *tete;
-    struct avl *fg;
-    struct avl *fd;
+    struct AvlColision *fg;
+    struct AvlColision *fd;
 }AvlColision;
 
-AvlColision* creerAVL(double id);
+AvlColision* initialiserAVL(double id);
 
 AvlColision*rotationDroite(AvlColision* a);
 AvlColision* rotationGauche(AvlColision* a);
@@ -33,4 +35,5 @@ AvlColision* doubleDroite(AvlColision* a);
 AvlColision* doubleGauche(AvlColision* a);
 
 AvlColision* equilibrerAVL(AvlColision* a);
-AvlColision* insertionAVL(AvlColision* a,int id, int *h);
+AvlColision* insertionAVL(AvlColision* a,double id, int *h);
+

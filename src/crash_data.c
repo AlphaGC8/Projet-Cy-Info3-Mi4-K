@@ -2,7 +2,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-AvlColision* creerAVL(int id){
+int max(int a, int b){ 
+    return (a > b) ? a : b;
+}
+
+int min(int a, int b){ 
+    return (a < b) ? a : b;
+}
+
+int max3(int a, int b, int c){
+    return max(a, max(b, c)); 
+}
+
+int min3(int a, int b, int c){
+    return min(a, min(b, c)); 
+}
+
+AvlColision* initialiserAVL(double id){
     AvlColision* nouv = (AvlColision*)malloc(sizeof(AvlColision));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
@@ -10,6 +26,7 @@ AvlColision* creerAVL(int id){
     nouv->eq = 0;
     nouv->fg = NULL;
     nouv->fd = NULL;
+    nouv->tete = NULL;
 
     return nouv;
 }
@@ -60,7 +77,7 @@ AvlColision* equilibrerAVL(AvlColision* a){
         }
     }
 
-    else if(a <= -2){
+    else if(a->eq <= -2){
         if(a->fg->eq <= 0){
             return rotationDroite(a);
         }
@@ -71,10 +88,10 @@ AvlColision* equilibrerAVL(AvlColision* a){
     return a;
 }
 
-AvlColision* insertionAVL(AvlColision* a, int e, int *h){
+AvlColision* insertionAVL(AvlColision* a, double e, int *h){
     if(a == NULL){
         *h = 1;
-        return creerAVL(e);
+        return initialiserAVL(e);
     }
     else if (e < a->id_colision){
         a->fg = insertionAVL(a->fg, e, h);
@@ -89,13 +106,75 @@ AvlColision* insertionAVL(AvlColision* a, int e, int *h){
     }
     if(*h != 0){
         a->eq += *h;
-        a = equilibrerAVL;
+        a = equilibrerAVL(a);
         *h = (a->eq == 0) ? 0 : 1;
+    }
+    return a;
+}
+
+AvlColision* chargerAvl(AvlColision* a, FILE* f, int *h){
+    double year;
+    double idcolision;
+
+    int idvehicule;
+    int trajet;
+    
+    int type;
+    int genre;
+    int naissance;
+    int gravité;
+
+    int tmp2;
+    int age;
+
+    fscanf(f, "%*[^\n]\n");
+    
+    while(fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d", &year, &idcolision, &idvehicule, &tmp2, &type, &gravité, &genre, &naissance, &trajet)==9){
+        if(naissance != 0){
+            idcolision = ((double)year*CALCUL_ID) + idcolision;
+            age = year - naissance;
+
+            a = insertionAVL(a, idcolision, h);
+        }
+    }
+    return a;
+}
+
+int hauteurAvl(AvlColision* a){
+    if(a == NULL){
+        return -1;
+    }
+    return 1 + max(hauteurAvl(a->fg), hauteurAvl(a->fd));
+}
+
+void afficherInfixe(AvlColision* a){
+    if(a != NULL){
+        afficherInfixe(a->fg);
+        printf("ID: %.0f | eq: %d \n", a->id_colision, a->eq);
+        afficherInfixe(a->fd);
     }
 }
 
-AvlColision* afficherAVL(AvlColision* a,)
+int main(int argc, char ** argv){
+    if(argc < 2){
+        printf("Usage : %s <fichier.csv>\n", argv[0]);
+        return 1;
+    }
+    
+    FILE* f = fopen(argv[1], "r");
+    if(f == NULL){
+        perror("Erreur d'ouverture fichier");
+        exit(EXIT_FAILURE);
+    }
 
-main(){
+    int h = 0;    
+    AvlColision *a = NULL;
+    
+    a = chargerAvl(a, f, &h);
+    fclose(f);
+
+    afficherInfixe(a);
+    printf("Hauteur de l'AVL: %d\n", hauteurAvl(a));
+
     return 0;
 }
