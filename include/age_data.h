@@ -40,4 +40,6 @@ void libererListe(PChainon tete);
 
 int ageData(char nomFichier[]);
 
+void vide_buffer(void);
+
 #endif
