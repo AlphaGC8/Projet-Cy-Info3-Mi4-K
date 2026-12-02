@@ -34,6 +34,12 @@ PChainon chargerChainon(PChainon tete, FILE* f){
     int lecture;
     char ligne[256];
 
+
+    if((genre == 1 || genre == 2) &&
+   (role >= 1 && role <= 3) &&
+   (annee >= 2005 && annee <= 2024) &&
+   (naissance > 0 && naissance <= annee)){
+       
     // Ignorer la ligne des titres
     if(fgets(ligne, sizeof(ligne), f) == NULL){
         printf("Erreur : fichier vide ou illisible\n");
