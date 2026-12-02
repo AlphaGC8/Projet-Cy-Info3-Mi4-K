@@ -158,9 +158,31 @@ void menuAgeData(PChainon tete){
 
     printf("Entrez l'ecart d'age : ");
 
-    if(fgets(ligne, sizeof(ligne), stdin)==NULL || scanf("%d", &ecart) != 1 || ecart <= 0){
+    void menuAgeData(PChainon tete){
+
+    char choix;
+    int filtre1, filtre2;
+    int ecart;
+    int c;
+
+    printf("Entrez l'ecart d'age : ");
+
+    if(scanf("%4d", &ecart) != 1){
+        vide_buffer();
         printf("Ecart invalide\n");
-		videbuffer();
+        return;
+    }
+
+    c = getchar();
+
+    if(c != '\n' && c != EOF){
+        vide_buffer();
+        printf("Ecart invalide\n");
+        return;
+    }
+
+    if(ecart <= 0){
+        printf("Ecart invalide\n");
         return;
     }
 
