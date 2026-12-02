@@ -18,7 +18,7 @@ int min3(int a, int b, int c){
     return min(a, min(b, c)); 
 }
 
-AvlColision* initialiserAVL(double id){
+AvlColision* initialiserAVL(double id, int vehicule_id, int trajet){
     AvlColision* nouv = (AvlColision*)malloc(sizeof(AvlColision));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
@@ -26,6 +26,18 @@ AvlColision* initialiserAVL(double id){
     nouv->eq = 0;
     nouv->fg = NULL;
     nouv->fd = NULL;
+    nouv->tete = initialiserChainon1(vehicule_id, trajet);
+
+    return nouv;
+}
+
+ChainonVehicule* initialiserChainon1(int vehicule_id, int trajet){
+    ChainonVehicule* nouv = (ChainonVehicule*)malloc(sizeof(ChainonVehicule));
+    if (nouv == NULL) exit(EXIT_FAILURE);
+
+    nouv->vehicule_id = vehicule_id;
+    nouv->trajet = trajet;
+    nouv->suivant = NULL;
     nouv->tete = NULL;
 
     return nouv;
@@ -88,17 +100,17 @@ AvlColision* equilibrerAVL(AvlColision* a){
     return a;
 }
 
-AvlColision* insertionAVL(AvlColision* a, double e, int *h){
+AvlColision* insertionAVL(AvlColision* a, double e, int *h, int vehicule_id, int trajet){
     if(a == NULL){
         *h = 1;
-        return initialiserAVL(e);
+        return initialiserAVL(e, vehicule_id, trajet);
     }
     else if (e < a->id_colision){
-        a->fg = insertionAVL(a->fg, e, h);
+        a->fg = insertionAVL(a->fg, e, h, vehicule_id, trajet);
         *h = -*h;
     }
     else if (e > a->id_colision){
-        a->fd = insertionAVL(a->fd, e, h);
+        a->fd = insertionAVL(a->fd, e, h, vehicule_id, trajet);
     }
     else{
         *h = 0;
@@ -134,7 +146,7 @@ AvlColision* chargerAvl(AvlColision* a, FILE* f, int *h){
             idcolision = ((double)year*CALCUL_ID) + idcolision;
             age = year - naissance;
 
-            a = insertionAVL(a, idcolision, h);
+            a = insertionAVL(a, idcolision, h, idvehicule, trajet);
         }
     }
     return a;

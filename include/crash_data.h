@@ -26,9 +26,10 @@ typedef struct AvlColision{
     struct AvlColision *fd;
 }AvlColision;
 
-AvlColision* initialiserAVL(double id);
+AvlColision* initialiserAVL(double id, int vehicule_id, int trajet);
+ChainonVehicule* initialiserChainon1(int vehicule_id, int trajet);
 
-AvlColision*rotationDroite(AvlColision* a);
+AvlColision* rotationDroite(AvlColision* a);
 AvlColision* rotationGauche(AvlColision* a);
 
 AvlColision* doubleDroite(AvlColision* a);
