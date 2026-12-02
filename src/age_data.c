@@ -251,9 +251,14 @@ void libererListe(PChainon tete){
     }
 }
 
+
 void vide_buffer(void){
-	while(getchar()!= '\n');
+    int c;
+
+    while((c = getchar()) != '\n' && c != EOF){
+    }
 }
+
 
 int ageData(char nomFichier[]){
 
