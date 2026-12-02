@@ -201,25 +201,30 @@ static char lire_touche(void){
     int ecart;
     int c;
 
-    do {
-       printf("Entrez l'ecart d'age : ");
+     do {
+       printf("Entrez l'ecart d'age (1 a 200) : ");
+       ecart = 0;
        if(scanf("%4d", &ecart) != 1){
+         if(feof(stdin) || ferror(stdin)){
+            return;
+         }
         vide_buffer();
-        printf("Ecart invalide\n");
-    } while (ecart<0 || ecart>200);
-
-    c = getchar();
-
-    if(c != '\n' && c != EOF){
-        vide_buffer();
-        printf("Ecart invalide\n");
-        return;
-    }
-
-    if(ecart <= 0){
-        printf("Ecart invalide\n");
-        return;
-    }
+        }
+        else{
+            c = getchar();
+            if(c ==  EOF){
+                return;
+            }
+            if(c != '\n'){
+                vide_buffer();
+                ecart = 0;
+            }
+         }       
+         if(ecart <=0 || ecart > 200){
+             printf("Ecart invalide\n");
+         }    
+       
+    } while (ecart<=0 || ecart>200);
 
     do{
 
@@ -258,38 +263,41 @@ static char lire_touche(void){
 
             case '3':
 
-                printf("\n0 - Tous les genres\n");
-                printf("1 - Hommes\n");
-                printf("2 - Femmes\n");
+		do { printf("\n0 - Tous les genres\n");
+		        printf("1 - Hommes\n");
+		        printf("2 - Femmes\n");
 
-                filtre1 = lire_touche() - '0';
+		        filtre1 = lire_touche() - '0';
 
-                // Verification de la fin de saisie
-                if(feof(stdin)){
-                    return;
-                }
+		        // Verification de la fin de saisie
+		        if(feof(stdin)){
+		            return;
+		        }
+			
+			if (filtre1 <0 || filtre1 >2) {
+				printf("Genre invalide\n");
+			}
+		} while (filtre1 <0 || filtre1 >2);
+		
+		do {
+		        printf("\n0 - Tous les roles\n");
+		        printf("1 - Conducteurs\n");
+		        printf("2 - Passagers\n");
+		        printf("3 - Pietons\n");
 
-                printf("\n0 - Tous les roles\n");
-                printf("1 - Conducteurs\n");
-                printf("2 - Passagers\n");
-                printf("3 - Pietons\n");
+		        filtre2 = lire_touche() - '0';
 
-                filtre2 = lire_touche() - '0';
+		        // Verification de la fin de saisie
+		        if(feof(stdin)){
+		            return;
+		        }
+		 	if (filtre2 < 0 || filtre2 >3) {
+		 		printf("Role invalide\n");
+		 	}
+		 } while (filtre2<0 || filtre2 >3);
 
-                // Verification de la fin de saisie
-                if(feof(stdin)){
-                    return;
-                }
-
-                if(filtre1 >= 0 && filtre1 <= 2 &&
-                   filtre2 >= 0 && filtre2 <= 3){
-
-                    afficherChainon(tete, filtre1, filtre2, ecart);
-                }
-                else{
-                    printf("Filtres invalides\n");
-                }
-
+                afficherChainon(tete, filtre1, filtre2, ecart);
+                
                 break;
 
             case '0':
