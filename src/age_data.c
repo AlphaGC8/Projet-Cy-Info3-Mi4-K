@@ -201,13 +201,12 @@ static char lire_touche(void){
     int ecart;
     int c;
 
-    printf("Entrez l'ecart d'age : ");
-
-    if(scanf("%4d", &ecart) != 1){
+    do {
+       printf("Entrez l'ecart d'age : ");
+       if(scanf("%4d", &ecart) != 1){
         vide_buffer();
         printf("Ecart invalide\n");
-        return;
-    }
+    } while (ecart<0 || ecart>200);
 
     c = getchar();
 
