@@ -162,9 +162,16 @@ void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
       }
       pourcent = pourcentage(nombre, total);
       printf("%3d - %3d ans : %6.2f %% ", debut, fin, pourcent);
-      for(int i=0; i<(int)(pourcent/2); i++){
-         printf("#");
+      int barre = (int)(pourcent / 2 + 0.5);
+
+      if(nombre > 0 && barre == 0){
+          barre = 1;
       }
+
+      for(int i = 0; i < barre; i++){
+          printf("#");
+      }
+      
       printf("\n");
    }
 }
