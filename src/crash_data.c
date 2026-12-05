@@ -18,6 +18,10 @@ int min3(int a, int b, int c){
     return min(a, min(b, c)); 
 }
 
+/*
+        Fonction AVL
+*/
+
 AvlColision* initialiserAVL(double id, int vehicule_id, int trajet){
     AvlColision* nouv = (AvlColision*)malloc(sizeof(AvlColision));
     if (nouv == NULL) exit(EXIT_FAILURE);
@@ -26,19 +30,7 @@ AvlColision* initialiserAVL(double id, int vehicule_id, int trajet){
     nouv->eq = 0;
     nouv->fg = NULL;
     nouv->fd = NULL;
-    nouv->tete = initialiserChainon1(vehicule_id, trajet);
-
-    return nouv;
-}
-
-ChainonVehicule* initialiserChainon1(int vehicule_id, int trajet){
-    ChainonVehicule* nouv = (ChainonVehicule*)malloc(sizeof(ChainonVehicule));
-    if (nouv == NULL) exit(EXIT_FAILURE);
-
-    nouv->vehicule_id = vehicule_id;
-    nouv->trajet = trajet;
-    nouv->suivant = NULL;
-    nouv->tete = NULL;
+    nouv->tete = initialiserVehicule(vehicule_id, trajet);
 
     return nouv;
 }
@@ -113,6 +105,7 @@ AvlColision* insertionAVL(AvlColision* a, double e, int *h, int vehicule_id, int
         a->fd = insertionAVL(a->fd, e, h, vehicule_id, trajet);
     }
     else{
+        a->tete = ajouterVehicule(a->tete, vehicule_id, trajet);
         *h = 0;
         return a;
     }
@@ -159,10 +152,53 @@ int hauteurAvl(AvlColision* a){
     return 1 + max(hauteurAvl(a->fg), hauteurAvl(a->fd));
 }
 
+/*
+        Fonction Vehicule
+*/
+
+ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet){
+    ChainonVehicule* nouv = (ChainonVehicule*)malloc(sizeof(ChainonVehicule));
+    if (nouv == NULL) exit(EXIT_FAILURE);
+
+    nouv->vehicule_id = vehicule_id;
+    nouv->trajet = trajet;
+    nouv->suivant = NULL;
+    nouv->tete = NULL;
+
+    return nouv;
+}
+
+
+
+ChainonVehicule* ajouterVehicule(ChainonVehicule* tete, int vehicule_id, int trajet){
+    ChainonVehicule* courant = tete;
+
+    while(courant != NULL){
+        if(courant->vehicule_id == vehicule_id){
+            return tete;
+        }
+        courant = courant->suivant;
+    }
+
+    ChainonVehicule* nouv = initialiserVehicule(vehicule_id, trajet);
+    nouv->suivant = tete;
+    return nouv;
+}
+
+
+
 void afficherInfixe(AvlColision* a){
     if(a != NULL){
         afficherInfixe(a->fg);
-        printf("ID: %.0f | eq: %d \n", a->id_colision, a->eq);
+        printf("ID: %.0f |     eq: %d \n", a->id_colision, a->eq);
+
+        ChainonVehicule* courant = a->tete;
+
+        while(courant != NULL){
+            printf("Vehicule ID: %d   | Trajer: %d\n", courant->vehicule_id, courant->trajet);
+            courant = courant->suivant;
+        }
+        printf("\n");
         afficherInfixe(a->fd);
     }
 }

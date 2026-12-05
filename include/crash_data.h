@@ -27,7 +27,6 @@ typedef struct AvlColision{
 }AvlColision;
 
 AvlColision* initialiserAVL(double id, int vehicule_id, int trajet);
-ChainonVehicule* initialiserChainon1(int vehicule_id, int trajet);
 
 AvlColision* rotationDroite(AvlColision* a);
 AvlColision* rotationGauche(AvlColision* a);
@@ -36,5 +35,7 @@ AvlColision* doubleDroite(AvlColision* a);
 AvlColision* doubleGauche(AvlColision* a);
 
 AvlColision* equilibrerAVL(AvlColision* a);
-AvlColision* insertionAVL(AvlColision* a,double id, int *h);
+AvlColision* insertionAVL(AvlColision* a,double id, int *h, int vehicule_id, int trajet);
 
+ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet);
+ChainonVehicule* ajouterVehicule(ChainonVehicule* tete, int vehicule_id, int trajet);
