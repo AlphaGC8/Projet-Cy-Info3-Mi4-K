@@ -22,7 +22,7 @@ int min3(int a, int b, int c){
         Fonction AVL
 */
 
-AvlColision* initialiserAVL(double id, int vehicule_id, int trajet){
+AvlColision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     AvlColision* nouv = (AvlColision*)malloc(sizeof(AvlColision));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
@@ -30,7 +30,7 @@ AvlColision* initialiserAVL(double id, int vehicule_id, int trajet){
     nouv->eq = 0;
     nouv->fg = NULL;
     nouv->fd = NULL;
-    nouv->tete = initialiserVehicule(vehicule_id, trajet);
+    nouv->tete = initialiserVehicule(vehicule_id, trajet, type, genre, age, gravite);
 
     return nouv;
 }
@@ -92,20 +92,20 @@ AvlColision* equilibrerAVL(AvlColision* a){
     return a;
 }
 
-AvlColision* insertionAVL(AvlColision* a, double e, int *h, int vehicule_id, int trajet){
+AvlColision* insertionAVL(AvlColision* a, double e, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     if(a == NULL){
         *h = 1;
-        return initialiserAVL(e, vehicule_id, trajet);
+        return initialiserAVL(e, vehicule_id, trajet, type, genre, age, gravite);
     }
     else if (e < a->id_colision){
-        a->fg = insertionAVL(a->fg, e, h, vehicule_id, trajet);
+        a->fg = insertionAVL(a->fg, e, h, vehicule_id, trajet, type, genre, age, gravite);
         *h = -*h;
     }
     else if (e > a->id_colision){
-        a->fd = insertionAVL(a->fd, e, h, vehicule_id, trajet);
+        a->fd = insertionAVL(a->fd, e, h, vehicule_id, trajet, type, genre, age, gravite);
     }
     else{
-        a->tete = ajouterVehicule(a->tete, vehicule_id, trajet);
+        a->tete = insertionVehicule(a->tete, vehicule_id, trajet, type, genre, age, gravite);
         *h = 0;
         return a;
     }
@@ -127,19 +127,19 @@ AvlColision* chargerAvl(AvlColision* a, FILE* f, int *h){
     int type;
     int genre;
     int naissance;
-    int gravité;
+    int gravite;
 
     int tmp2;
     int age;
 
     fscanf(f, "%*[^\n]\n");
     
-    while(fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d", &year, &idcolision, &idvehicule, &tmp2, &type, &gravité, &genre, &naissance, &trajet)==9){
+    while(fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d", &year, &idcolision, &idvehicule, &tmp2, &type, &gravite, &genre, &naissance, &trajet)==9){
         if(naissance != 0){
             idcolision = ((double)year*CALCUL_ID) + idcolision;
             age = year - naissance;
 
-            a = insertionAVL(a, idcolision, h, idvehicule, trajet);
+            a = insertionAVL(a, idcolision, h, idvehicule, trajet, type, genre, age, gravite);
         }
     }
     return a;
@@ -156,7 +156,7 @@ int hauteurAvl(AvlColision* a){
         Fonction Vehicule
 */
 
-ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet){
+ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     ChainonVehicule* nouv = (ChainonVehicule*)malloc(sizeof(ChainonVehicule));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
@@ -168,9 +168,7 @@ ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet){
     return nouv;
 }
 
-
-
-ChainonVehicule* ajouterVehicule(ChainonVehicule* tete, int vehicule_id, int trajet){
+ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     ChainonVehicule* courant = tete;
 
     while(courant != NULL){
@@ -180,11 +178,25 @@ ChainonVehicule* ajouterVehicule(ChainonVehicule* tete, int vehicule_id, int tra
         courant = courant->suivant;
     }
 
-    ChainonVehicule* nouv = initialiserVehicule(vehicule_id, trajet);
+    ChainonVehicule* nouv = initialiserVehicule(vehicule_id, trajet, type, genre, age, gravite);
     nouv->suivant = tete;
     return nouv;
 }
 
+/*
+        Fonction Victime
+*/
+ChainonVictime* initialiserVictime(ChainonVictime* tete, int type, int genre, int age, int gravite){
+    ChainonVictime* nouv = (ChainonVictime*)malloc(sizeof(ChainonVictime));
+    if(nouv == NULL) exit(EXIT_FAILURE);
+
+    nouv->type = type;
+    nouv->genre = genre;
+    nouv->age = age;
+    nouv->gravite = gravite;
+
+    return nouv;
+}
 
 
 void afficherInfixe(AvlColision* a){
