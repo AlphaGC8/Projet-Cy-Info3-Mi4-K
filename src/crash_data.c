@@ -24,8 +24,10 @@ int min3(int a, int b, int c){
 
 AvlCollision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     AvlCollision* nouv = (AvlCollision*)malloc(sizeof(AvlCollision));
-    if (nouv == NULL) exit(EXIT_FAILURE);
-
+    if(nouv == NULL){
+    printf("Erreur d'allocation memoire\n");
+    exit(EXIT_FAILURE);
+}
     nouv->id_collision = id;
     nouv->eq = 0;
     nouv->fg = NULL;
@@ -203,8 +205,10 @@ AvlCollision* rechercherAVL(AvlCollision* a, double cle) {
 
 ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     ChainonVehicule* nouv = (ChainonVehicule*)malloc(sizeof(ChainonVehicule));
-    if (nouv == NULL) exit(EXIT_FAILURE);
-
+    if(nouv == NULL){
+    printf("Erreur d'allocation memoire\n");
+    exit(EXIT_FAILURE);
+}
     nouv->vehicule_id = vehicule_id;
     nouv->trajet = trajet;
     nouv->suivant = NULL;
@@ -244,8 +248,10 @@ ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int t
 
 ChainonVictime* initialiserVictime(int type, int genre, int age, int gravite){
     ChainonVictime* nouv = (ChainonVictime*)malloc(sizeof(ChainonVictime));
-    if(nouv == NULL) exit(EXIT_FAILURE);
-
+    if(nouv == NULL){
+    printf("Erreur d'allocation memoire\n");
+    exit(EXIT_FAILURE);
+}
     nouv->type = type;
     nouv->genre = genre;
     nouv->age = age;
