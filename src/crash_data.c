@@ -121,13 +121,13 @@ AvlCollision* insertionAVL(AvlCollision* a, double e, int *h, int vehicule_id, i
     return a;
 }
 
-AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int *h){
+AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
+
     double year;
     double idcollision;
 
     int idvehicule;
     int trajet;
-    
     int type;
     int genre;
     int naissance;
@@ -135,17 +135,42 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int *h){
 
     int tmp2;
     int age;
+    int lecture;
+    char ligne[256];
 
-    fscanf(f, "%*[^\n]\n");
-    
-    while(fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d", &year, &idcollision, &idvehicule, &tmp2, &type, &gravite, &genre, &naissance, &trajet)==9){
-        if(naissance != 0){
-            idcollision = ((double)year*CALCUL_ID) + idcollision;
-            age = year - naissance;
-
-            a = insertionAVL(a, idcollision, h, idvehicule, trajet, type, genre, age, gravite);
-        }
+    // Ignorer la ligne des titres
+    if(fgets(ligne, sizeof(ligne), f) == NULL){
+        printf("Erreur : fichier vide ou illisible\n");
+        exit(1);
     }
+
+    while((lecture = fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d",
+          &year, &idcollision, &idvehicule, &tmp2,
+          &type, &gravite, &genre, &naissance, &trajet)) == 9){
+
+        // Construction de l'identifiant unique
+        idcollision = (year * CALCUL_ID) + idcollision;
+
+        // Verification de l'age
+        if(naissance <= 0 || naissance > year ||
+           year - naissance > 130){
+
+            age = -1;
+        }
+        else{
+            age = year - naissance;
+        }
+
+        // Insertion dans l'AVL
+        a = insertionAVL(a, idcollision, h, idvehicule,
+                         trajet, type, genre, age, gravite);
+    }
+
+    if(lecture != EOF || ferror(f)){
+        printf("Erreur de lecture du fichier CSV\n");
+        exit(1);
+    }
+
     return a;
 }
 
