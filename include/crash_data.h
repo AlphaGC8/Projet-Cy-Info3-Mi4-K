@@ -43,5 +43,7 @@ void afficherInfixe(AvlCollision* a);
 ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 
+int crashData(char nomFichier[]);
+
 ChainonVictime* initialiserVictime(int type, int genre, int age, int gravite);
 ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int age, int gravite);
