@@ -319,22 +319,39 @@ void viderBuffer(void) {
 
 
 void afficherAccident(AvlCollision* a){
+
+    if(a == NULL){
+        printf("Aucun accident trouve\n");
+        return;
+    }
+
     ChainonVehicule* courant = a->tete;
 
     while(courant != NULL){
-        printf("Vehicule ID: %d   | Trajet: %d  |\n", courant->vehicule_id, courant->trajet);
-        ChainonVictime *tmp = courant->tete;
+
+        printf("Vehicule ID: %d | Trajet: %d\n",
+               courant->vehicule_id, courant->trajet);
+
+        ChainonVictime* tmp = courant->tete;
 
         while(tmp != NULL){
-            if(tmp->age<10){
-                printf("         Age: %d  | Genre: %d   | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
-            }else{
-                printf("         Age: %d | Genre: %d   | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+
+            if(tmp->age == -1){
+                printf("         Age: Non renseigne");
             }
+            else{
+                printf("         Age: %3d", tmp->age);
+            }
+
+            printf(" | Genre: %d | Type: %d | Gravite: %d\n",
+                   tmp->genre, tmp->type, tmp->gravite);
+
             tmp = tmp->suivant;
         }
+
         courant = courant->suivant;
     }
+
     printf("\n");
 }
 
