@@ -356,16 +356,33 @@ void afficherAccident(AvlCollision* a){
 }
 
 // 2. Demande un entier compris entre min et max (idéal pour les choix de menu et les années)
-int demanderEntierBorne(const char *message, int min, int max) {
+int demanderEntierBorne(const char *message, int min, int max){
+
     int valeur;
-    while (1) {
+    int c;
+    while(1){
         printf("%s", message);
-        if (scanf("%d", &valeur) == 1 && valeur >= min && valeur <= max) {
-            viderBuffer();
-            return valeur;
+        if(scanf("%8d", &valeur) == 1){
+            c = getchar();
+            if((c == '\n' || c == EOF) &&
+               valeur >= min && valeur <= max){
+                return valeur;
+            }
+            if(c != '\n' && c != EOF){
+                viderBuffer();
+            }
         }
-        viderBuffer();
-        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n", min, max);
+        else{
+            if(feof(stdin) || ferror(stdin)){
+                return -1;
+            }
+            viderBuffer();
+        }
+        if(feof(stdin) || ferror(stdin)){
+            return -1;
+        }
+        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n",
+               min, max);
     }
 }
 
@@ -401,7 +418,7 @@ void menuCrashData(AvlCollision* racine) {
             double cle = ((double)annee * CALCUL_ID) + id;
             printf("cle: %.0f\n", cle);
             
-            AvlColision* resultat = rechercherAVL(racine, cle);
+            AvlCollision* resultat = rechercherAVL(racine, cle);
             if (resultat == NULL) {
                 printf("Aucun accident trouve pour cette annee et cet identifiant.\n");
             } else {
