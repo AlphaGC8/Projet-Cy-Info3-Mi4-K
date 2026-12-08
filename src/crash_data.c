@@ -22,8 +22,8 @@ int min3(int a, int b, int c){
         Fonction AVL
 */
 
-AvlColision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
-    AvlColision* nouv = (AvlColision*)malloc(sizeof(AvlColision));
+AvlCollision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
+    AvlCollision* nouv = (AvlCollision*)malloc(sizeof(AvlCollision));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
     nouv->id_colision = id;
@@ -35,8 +35,8 @@ AvlColision* initialiserAVL(double id, int vehicule_id, int trajet, int type, in
     return nouv;
 }
 
-AvlColision* rotationGauche(AvlColision* a){
-    AvlColision* pivot = a->fd;
+AvlCollision* rotationGauche(AvlCollision* a){
+    AvlCollision* pivot = a->fd;
     int eq_a = a->eq, eq_p = pivot->eq;
 
     a->fd = pivot->fg;
@@ -48,9 +48,9 @@ AvlColision* rotationGauche(AvlColision* a){
     return pivot;
 }
 
-AvlColision* rotationDroite(AvlColision* a){
+AvlCollision* rotationDroite(AvlCollision* a){
 
-    AvlColision* pivot = a->fg;
+    AvlCollision* pivot = a->fg;
     int eq_a = a->eq, eq_p = pivot->eq;
 
     a->fg = pivot->fd;
@@ -65,17 +65,17 @@ AvlColision* rotationDroite(AvlColision* a){
     return pivot;
 }
 
-AvlColision* doubleGauche(AvlColision* a){
+AvlCollision* doubleGauche(AvlCollision* a){
     a->fd = rotationDroite(a->fd);
     return rotationGauche(a);
 }
 
-AvlColision* doubleDroite(AvlColision* a){
+AvlCollision* doubleDroite(AvlCollision* a){
     a->fg = rotationGauche(a->fg);
     return rotationDroite(a);
 }
 
-AvlColision* equilibrerAVL(AvlColision* a){
+AvlCollision* equilibrerAVL(AvlCollision* a){
     if(a->eq >= 2){
         if(a->fd->eq >= 0){
             return rotationGauche(a);
@@ -96,16 +96,16 @@ AvlColision* equilibrerAVL(AvlColision* a){
     return a;
 }
 
-AvlColision* insertionAVL(AvlColision* a, double e, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
+AvlCollision* insertionAVL(AvlCollision* a, double e, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     if(a == NULL){
         *h = 1;
         return initialiserAVL(e, vehicule_id, trajet, type, genre, age, gravite);
     }
-    else if (e < a->id_colision){
+    else if (e < a->id_collision){
         a->fg = insertionAVL(a->fg, e, h, vehicule_id, trajet, type, genre, age, gravite);
         *h = -*h;
     }
-    else if (e > a->id_colision){
+    else if (e > a->id_collision){
         a->fd = insertionAVL(a->fd, e, h, vehicule_id, trajet, type, genre, age, gravite);
     }
     else{
@@ -121,9 +121,9 @@ AvlColision* insertionAVL(AvlColision* a, double e, int *h, int vehicule_id, int
     return a;
 }
 
-AvlColision* chargerAvl(AvlColision* a, FILE* f, int *h){
+AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int *h){
     double year;
-    double idcolision;
+    double idcollision;
 
     int idvehicule;
     int trajet;
@@ -138,18 +138,18 @@ AvlColision* chargerAvl(AvlColision* a, FILE* f, int *h){
 
     fscanf(f, "%*[^\n]\n");
     
-    while(fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d", &year, &idcolision, &idvehicule, &tmp2, &type, &gravite, &genre, &naissance, &trajet)==9){
+    while(fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d", &year, &idcollision, &idvehicule, &tmp2, &type, &gravite, &genre, &naissance, &trajet)==9){
         if(naissance != 0){
-            idcolision = ((double)year*CALCUL_ID) + idcolision;
+            idcollision = ((double)year*CALCUL_ID) + idcollision;
             age = year - naissance;
 
-            a = insertionAVL(a, idcolision, h, idvehicule, trajet, type, genre, age, gravite);
+            a = insertionAVL(a, idcollision, h, idvehicule, trajet, type, genre, age, gravite);
         }
     }
     return a;
 }
 
-int hauteurAvl(AvlColision* a){
+int hauteurAvl(AvlCollision* a){
     if(a == NULL){
         return -1;
     }
@@ -157,11 +157,11 @@ int hauteurAvl(AvlColision* a){
 }
 
 // Fonction de recherche dans l'AVL
-AvlColision* rechercherAVL(AvlColision* a, double cle) {
-    if (a == NULL || a->id_colision == cle) {
+AvlCollision* rechercherAVL(AvlCollision* a, double cle) {
+    if (a == NULL || a->id_collision == cle) {
         return a;
     }
-    if (cle < a->id_colision) {
+    if (cle < a->id_collision) {
         return rechercherAVL(a->fg, cle);
     }
     return rechercherAVL(a->fd, cle);
@@ -231,10 +231,10 @@ ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int 
     return nouv;
 }
 
-void afficherInfixe(AvlColision* a){
+void afficherInfixe(AvlCollision* a){
     if(a != NULL){
         afficherInfixe(a->fg);
-        printf("ID: %.0f | eq: %d     |\n", a->id_colision, a->eq);
+        printf("ID: %.0f | eq: %d     |\n", a->id_collision, a->eq);
 
         ChainonVehicule* courant = a->tete;
 
@@ -278,7 +278,7 @@ void libererVehicules(ChainonVehicule* tete) {
 }
 
 // Niveau 1 : Libère tout l'AVL (parcours postfixe)
-void libererAVL(AvlColision* a) {
+void libererAVL(AvlCollision* a) {
     if (a != NULL) {
         libererAVL(a->fg);           // 1. Sous-arbre gauche
         libererAVL(a->fd);           // 2. Sous-arbre droit
@@ -293,7 +293,7 @@ void viderBuffer(void) {
 }
 
 
-void afficherAccident(AvlColision* a){
+void afficherAccident(AvlCollision* a){
     ChainonVehicule* courant = a->tete;
 
     while(courant != NULL){
@@ -342,7 +342,7 @@ double demanderDoublePositif(const char *message) {
 }
 
 // Boucle interactive appelée depuis le main
-void menuCrashData(AvlColision* racine) {
+void menuCrashData(AvlCollision* racine) {
     int choix;
     do {
         printf("\n=== MENU CRASH_DATA ===\n");
@@ -386,7 +386,7 @@ int main(int argc, char ** argv){
     }
 
     int h = 0;    
-    AvlColision *a = NULL;
+    AvlCollision *a = NULL;
     
     a = chargerAvl(a, f, &h);
     fclose(f);
