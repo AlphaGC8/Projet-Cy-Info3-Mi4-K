@@ -26,7 +26,7 @@ AvlCollision* initialiserAVL(double id, int vehicule_id, int trajet, int type, i
     AvlCollision* nouv = (AvlCollision*)malloc(sizeof(AvlCollision));
     if (nouv == NULL) exit(EXIT_FAILURE);
 
-    nouv->id_colision = id;
+    nouv->id_collision = id;
     nouv->eq = 0;
     nouv->fg = NULL;
     nouv->fd = NULL;
