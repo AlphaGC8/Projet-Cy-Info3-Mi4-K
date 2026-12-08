@@ -152,6 +152,17 @@ int hauteurAvl(AvlColision* a){
     return 1 + max(hauteurAvl(a->fg), hauteurAvl(a->fd));
 }
 
+// Fonction de recherche dans l'AVL
+AvlColision* rechercherAVL(AvlColision* a, double cle) {
+    if (a == NULL || a->id_colision == cle) {
+        return a;
+    }
+    if (cle < a->id_colision) {
+        return rechercherAVL(a->fg, cle);
+    }
+    return rechercherAVL(a->fd, cle);
+}
+
 /*
         Fonction Vehicule
 */
@@ -219,15 +230,19 @@ ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int 
 void afficherInfixe(AvlColision* a){
     if(a != NULL){
         afficherInfixe(a->fg);
-        printf("ID: %.0f |     eq: %d \n", a->id_colision, a->eq);
+        printf("ID: %.0f | eq: %d     |\n", a->id_colision, a->eq);
 
         ChainonVehicule* courant = a->tete;
 
         while(courant != NULL){
-            printf("Vehicule ID: %d   | Trajer: %d\n", courant->vehicule_id, courant->trajet);
+            printf("Vehicule ID: %d   | Trajet: %d  |\n", courant->vehicule_id, courant->trajet);
             ChainonVictime *tmp = courant->tete;
             while(tmp != NULL){
-                printf("    Aga: %d | Genre: %d | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+                if(tmp->age<10){
+                    printf("         Age: %d  | Genre: %d   | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+                }else{
+                    printf("         Age: %d | Genre: %d   | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+                }
                 tmp = tmp->suivant;
             }
             courant = courant->suivant;
@@ -235,6 +250,123 @@ void afficherInfixe(AvlColision* a){
         printf("\n");
         afficherInfixe(a->fd);
     }
+}
+
+// Niveau 3 : Libère toute la liste des victimes d'un véhicule
+void libererVictimes(ChainonVictime* tete) {
+    ChainonVictime* tmp;
+    while (tete != NULL) {
+        tmp = tete->suivant; // On sauvegarde l'adresse du suivant avant de détruire
+        free(tete);
+        tete = tmp;
+    }
+}
+
+// Niveau 2 : Libère toute la liste des véhicules d'un accident (et leurs victimes)
+void libererVehicules(ChainonVehicule* tete) {
+    ChainonVehicule* tmp;
+    while (tete != NULL) {
+        tmp = tete->suivant;
+        libererVictimes(tete->tete); // On libère d'abord les victimes de ce véhicule !
+        free(tete);                  // Puis le véhicule lui-même
+        tete = tmp;
+    }
+}
+
+// Niveau 1 : Libère tout l'AVL (parcours postfixe)
+void libererAVL(AvlColision* a) {
+    if (a != NULL) {
+        libererAVL(a->fg);           // 1. Sous-arbre gauche
+        libererAVL(a->fd);           // 2. Sous-arbre droit
+        libererVehicules(a->tete);   // 3. Liste des véhicules (et victimes) de cet accident
+        free(a);                     // 4. Le nœud de l'accident lui-même
+    }
+}
+
+void viderBuffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+
+void afficherAccident(AvlColision* a){
+    ChainonVehicule* courant = a->tete;
+
+    while(courant != NULL){
+        printf("Vehicule ID: %d   | Trajet: %d  |\n", courant->vehicule_id, courant->trajet);
+        ChainonVictime *tmp = courant->tete;
+
+        while(tmp != NULL){
+            if(tmp->age<10){
+                printf("         Age: %d  | Genre: %d   | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+            }else{
+                printf("         Age: %d | Genre: %d   | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+            }
+            tmp = tmp->suivant;
+        }
+        courant = courant->suivant;
+    }
+    printf("\n");
+}
+
+// 2. Demande un entier compris entre min et max (idéal pour les choix de menu et les années)
+int demanderEntierBorne(const char *message, int min, int max) {
+    int valeur;
+    while (1) {
+        printf("%s", message);
+        if (scanf("%d", &valeur) == 1 && valeur >= min && valeur <= max) {
+            viderBuffer();
+            return valeur;
+        }
+        viderBuffer();
+        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n", min, max);
+    }
+}
+
+// 3. Demande un grand entier positif (idéal pour le collision_id de CRASH_DATA)
+double demanderDoublePositif(const char *message) {
+    double valeur;
+    while (1) {
+        printf("%s", message);
+        if (scanf("%lf", &valeur) == 1 && valeur >= 0) {
+            viderBuffer();
+            return valeur;
+        }
+        viderBuffer();
+        printf("Erreur : veuillez entrer un identifiant valide.\n");
+    }
+}
+
+// Boucle interactive appelée depuis le main
+void menuCrashData(AvlColision* racine) {
+    int choix;
+    do {
+        printf("\n=== MENU CRASH_DATA ===\n");
+        printf("1. Rechercher un accident\n");
+        printf("0. Quitter\n");
+        choix = demanderEntierBorne("Votre choix : ", 0, 1);
+        printf("\n");
+
+        if (choix == 1) {
+            int annee = demanderEntierBorne("Annee de l'accident (2005-2024) : ", 2005, 2024);
+            double id = demanderDoublePositif("Numero collision_id (ex: 1) : ");
+            
+            // Reconstruction exacte de la clé comme dans chargerAvl
+            double cle = ((double)annee * CALCUL_ID) + id;
+            printf("cle: %.0f\n", cle);
+            
+            AvlColision* resultat = rechercherAVL(racine, cle);
+            if (resultat == NULL) {
+                printf("Aucun accident trouve pour cette annee et cet identifiant.\n");
+            } else {
+                printf("\n");
+                afficherAccident(resultat); // Affiche ses véhicules et ses victimes
+            }
+            printf("Appuiez sur Entrée pour revenir au menu");
+            while(getchar() != '\n');
+            printf("\n");
+        }
+    } while (choix != 0);
 }
 
 int main(int argc, char ** argv){
@@ -254,9 +386,11 @@ int main(int argc, char ** argv){
     
     a = chargerAvl(a, f, &h);
     fclose(f);
-
-    afficherInfixe(a);
     printf("Hauteur de l'AVL: %d\n", hauteurAvl(a));
 
+    menuCrashData(a);
+
+    libererAVL(a);
+    a = NULL;
     return 0;
 }

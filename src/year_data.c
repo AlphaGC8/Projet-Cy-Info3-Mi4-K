@@ -98,7 +98,7 @@ void vide_buffer(void){
 
 
 
-int main(int argc, char ** argv){
+int yearData(int argc, char ** argv){
     FILE * f = fopen(argv[1], "r");
 	if (argc < 2) {
     	printf("Erreur, passez le fichier en argument.");
