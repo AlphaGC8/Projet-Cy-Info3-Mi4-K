@@ -8,7 +8,7 @@ typedef struct ChainonVictime{
     int genre;
     int age;
     int gravite;
-    struct ChainonVehicule *suivant;
+    struct ChainonVictime *suivant;
 }ChainonVictime;
 
 typedef struct ChainonVehicule{
@@ -37,5 +37,11 @@ AvlColision* doubleGauche(AvlColision* a);
 AvlColision* equilibrerAVL(AvlColision* a);
 AvlColision* insertionAVL(AvlColision* a,double id, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 
+int hauteurAvl(AvlColision* a);
+void afficherInfixe(AvlColision* a);
+
 ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
+
+ChainonVictime* initialiserVictime(int type, int genre, int age, int gravite);
+ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int age, int gravite);

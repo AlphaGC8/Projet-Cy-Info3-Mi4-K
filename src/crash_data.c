@@ -163,7 +163,7 @@ ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int 
     nouv->vehicule_id = vehicule_id;
     nouv->trajet = trajet;
     nouv->suivant = NULL;
-    nouv->tete = NULL;
+    nouv->tete = initialiserVictime(type, genre, age, gravite);
 
     return nouv;
 }
@@ -178,7 +178,7 @@ ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int t
     }
 
     if(courant != NULL && courant->vehicule_id == vehicule_id){
-        courant->tete = NULL; //ajout de la fct insertionVictime après
+        courant->tete = insertionVictime(courant->tete, type, genre, age, gravite);
         return tete;
     }
 
@@ -196,7 +196,8 @@ ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int t
 /*
         Fonction Victime
 */
-ChainonVictime* initialiserVictime(ChainonVictime* tete, int type, int genre, int age, int gravite){
+
+ChainonVictime* initialiserVictime(int type, int genre, int age, int gravite){
     ChainonVictime* nouv = (ChainonVictime*)malloc(sizeof(ChainonVictime));
     if(nouv == NULL) exit(EXIT_FAILURE);
 
@@ -204,10 +205,16 @@ ChainonVictime* initialiserVictime(ChainonVictime* tete, int type, int genre, in
     nouv->genre = genre;
     nouv->age = age;
     nouv->gravite = gravite;
+    nouv->suivant = NULL;
 
     return nouv;
 }
 
+ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int age, int gravite) {
+    ChainonVictime* nouv = initialiserVictime(type, genre, age, gravite);
+    nouv->suivant = tete;
+    return nouv;
+}
 
 void afficherInfixe(AvlColision* a){
     if(a != NULL){
@@ -218,6 +225,11 @@ void afficherInfixe(AvlColision* a){
 
         while(courant != NULL){
             printf("Vehicule ID: %d   | Trajer: %d\n", courant->vehicule_id, courant->trajet);
+            ChainonVictime *tmp = courant->tete;
+            while(tmp != NULL){
+                printf("    Aga: %d | Genre: %d | Type: %d | Gravite: %d\n", tmp->age, tmp->genre, tmp->type, tmp->gravite);
+                tmp = tmp->suivant;
+            }
             courant = courant->suivant;
         }
         printf("\n");
