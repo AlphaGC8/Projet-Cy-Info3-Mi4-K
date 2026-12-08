@@ -123,8 +123,9 @@ AvlCollision* insertionAVL(AvlCollision* a, double e, int *h, int vehicule_id, i
 
 AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
 
-    double year;
-    double idcollision;
+    int year;
+    int idcollision;
+    double cle;
 
     int idvehicule;
     int trajet;
@@ -144,14 +145,19 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
         exit(1);
     }
 
-    while((lecture = fscanf(f, "%lf;%lf;%d;%d;%d;%d;%d;%d;%d",
+    while((lecture = fscanf(f, "%4d;%8d;%d;%d;%d;%d;%d;%d;%d",
           &year, &idcollision, &idvehicule, &tmp2,
           &type, &gravite, &genre, &naissance, &trajet)) == 9){
 
-        // Construction de l'identifiant unique
-        idcollision = (year * CALCUL_ID) + idcollision;
+        if(year < 2005 || year > 2024 ||
+           idcollision < 0 || idcollision >= CALCUL_ID){
 
-        // Verification de l'age
+            printf("Erreur : annee ou identifiant invalide\n");
+            exit(1);
+        }
+
+        cle = year * CALCUL_ID + idcollision;
+
         if(naissance <= 0 || naissance > year ||
            year - naissance > 130){
 
@@ -161,8 +167,7 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
             age = year - naissance;
         }
 
-        // Insertion dans l'AVL
-        a = insertionAVL(a, idcollision, h, idvehicule,
+        a = insertionAVL(a, cle, h, idvehicule,
                          trajet, type, genre, age, gravite);
     }
 
@@ -388,35 +393,47 @@ int demanderEntierBorne(const char *message, int min, int max){
 
 
 // Boucle interactive appelée depuis le main
-void menuCrashData(AvlCollision* racine) {
+void menuCrashData(AvlCollision* racine){
+
     int choix;
-    do {
+    int annee;
+    int id;
+    double cle;
+
+    AvlCollision* resultat;
+    do{
         printf("\n=== MENU CRASH_DATA ===\n");
         printf("1. Rechercher un accident\n");
         printf("0. Quitter\n");
         choix = demanderEntierBorne("Votre choix : ", 0, 1);
-        printf("\n");
-
-        if (choix == 1) {
-            int annee = demanderEntierBorne("Annee de l'accident (2005-2024) : ", 2005, 2024);
-            double id = demanderDoublePositif("Numero collision_id (ex: 1) : ");
-            
-            // Reconstruction exacte de la clé comme dans chargerAvl
-            double cle = ((double)annee * CALCUL_ID) + id;
-            printf("cle: %.0f\n", cle);
-            
-            AvlCollision* resultat = rechercherAVL(racine, cle);
-            if (resultat == NULL) {
-                printf("Aucun accident trouve pour cette annee et cet identifiant.\n");
-            } else {
-                printf("\n");
-                afficherAccident(resultat); // Affiche ses véhicules et ses victimes
-            }
-            printf("Appuiez sur Entrée pour revenir au menu");
-            viderBuffer();
-            printf("\n");
+        if(choix == -1){
+            return;
         }
-    } while (choix != 0);
+        if(choix == 1){
+            annee = demanderEntierBorne(
+                "Annee de l'accident (2005-2024) : ",
+                2005, 2024);
+            if(annee == -1){
+                return;
+            }
+            id = demanderEntierBorne(
+                "Numero collision_id : ",
+                0, 99999999);
+            if(id == -1){
+                return;
+            }
+            cle = annee * CALCUL_ID + id;
+            resultat = rechercherAVL(racine, cle);
+            if(resultat == NULL){
+                printf("Aucun accident trouve pour cette annee et cet identifiant.\n");
+            }
+            else{
+                afficherAccident(resultat);
+            }
+            printf("Appuyez sur Entree pour revenir au menu\n");
+            viderBuffer();
+        }
+    }while(choix != 0);
 }
 
 int crashData(char nomFichier[]){
