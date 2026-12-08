@@ -49,6 +49,7 @@ AvlColision* rotationGauche(AvlColision* a){
 }
 
 AvlColision* rotationDroite(AvlColision* a){
+
     AvlColision* pivot = a->fg;
     int eq_a = a->eq, eq_p = pivot->eq;
 
@@ -56,7 +57,10 @@ AvlColision* rotationDroite(AvlColision* a){
     pivot->fd = a;
 
     a->eq = eq_a - min(eq_p, 0) + 1;
-    pivot->eq = max3(eq_a + 2, eq_a - eq_p + 2, eq_p + 1);
+
+    pivot->eq = max3(eq_a + 2,
+                    eq_a + eq_p + 2,
+                    eq_p + 1);
 
     return pivot;
 }
