@@ -18,27 +18,27 @@ typedef struct ChainonVehicule{
     struct  ChainonVehicule *suivant;
 }ChainonVehicule;
 
-typedef struct AvlColision{
-    double id_colision;
+typedef struct AvlCollision{
+    double id_collision;
     int eq;
     ChainonVehicule *tete;
-    struct AvlColision *fg;
-    struct AvlColision *fd;
-}AvlColision;
+    struct AvlCollision *fg;
+    struct AvlCollision *fd;
+}AvlCollision;
 
-AvlColision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
+AvlCollision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 
-AvlColision* rotationDroite(AvlColision* a);
-AvlColision* rotationGauche(AvlColision* a);
+AvlCollision* rotationDroite(AvlCollision* a);
+AvlCollision* rotationGauche(AvlCollision* a);
 
-AvlColision* doubleDroite(AvlColision* a);
-AvlColision* doubleGauche(AvlColision* a);
+AvlCollision* doubleDroite(AvlCollision* a);
+AvlCollision* doubleGauche(AvlCollision* a);
 
-AvlColision* equilibrerAVL(AvlColision* a);
-AvlColision* insertionAVL(AvlColision* a,double id, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
+AvlCollision* equilibrerAVL(AvlCollision* a);
+AvlCollision* insertionAVL(AvlCollision* a,double id, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 
-int hauteurAvl(AvlColision* a);
-void afficherInfixe(AvlColision* a);
+int hauteurAvl(AvlCollision* a);
+void afficherInfixe(AvlCollision* a);
 
 ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int genre, int age, int gravite);
 ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int trajet, int type, int genre, int age, int gravite);
