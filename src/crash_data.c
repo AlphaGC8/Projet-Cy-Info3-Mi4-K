@@ -386,19 +386,6 @@ int demanderEntierBorne(const char *message, int min, int max){
     }
 }
 
-// 3. Demande un grand entier positif (idéal pour le collision_id de CRASH_DATA)
-double demanderDoublePositif(const char *message) {
-    double valeur;
-    while (1) {
-        printf("%s", message);
-        if (scanf("%lf", &valeur) == 1 && valeur >= 0) {
-            viderBuffer();
-            return valeur;
-        }
-        viderBuffer();
-        printf("Erreur : veuillez entrer un identifiant valide.\n");
-    }
-}
 
 // Boucle interactive appelée depuis le main
 void menuCrashData(AvlCollision* racine) {
