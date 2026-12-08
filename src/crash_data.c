@@ -170,17 +170,27 @@ ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int 
 
 ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     ChainonVehicule* courant = tete;
+    ChainonVehicule* precedent = NULL;
 
-    while(courant != NULL){
-        if(courant->vehicule_id == vehicule_id){
-            return tete;
-        }
+    while(courant != NULL && courant->vehicule_id < vehicule_id){
+        precedent = courant;
         courant = courant->suivant;
     }
 
+    if(courant != NULL && courant->vehicule_id == vehicule_id){
+        courant->tete = NULL; //ajout de la fct insertionVictime après
+        return tete;
+    }
+
     ChainonVehicule* nouv = initialiserVehicule(vehicule_id, trajet, type, genre, age, gravite);
-    nouv->suivant = tete;
-    return nouv;
+    nouv->suivant = courant;
+
+    if(precedent == NULL){
+        return nouv;
+    } 
+
+    precedent->suivant = nouv;
+    return tete;
 }
 
 /*
