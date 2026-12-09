@@ -2,18 +2,22 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+//Fonction qui retourne la valeur la plus grande des deux entiers entrés
 int max(int a, int b){ 
     return (a > b) ? a : b;
 }
 
+//Fonction qui retourne la valeur la plus petite des deux entiers entrés 
 int min(int a, int b){ 
     return (a < b) ? a : b;
 }
 
+//Fonction qui retourne le plus grand entier des trois rentrés
 int max3(int a, int b, int c){
     return max(a, max(b, c)); 
 }
 
+//Fonction qui retourne le plus petit entier des trois rentrés
 int min3(int a, int b, int c){
     return min(a, min(b, c)); 
 }
@@ -22,6 +26,10 @@ int min3(int a, int b, int c){
         Fonction AVL
 */
 
+/*
+    Fonction qui initialise chaque noeud de l'AVL, il appelle toute les fonctions d'initialisation des listes Chainées de Vehicules et Victime.
+    Elle retourne ensuite le noeud avec toute les valeurs correspondant à la clé de la collision
+*/
 AvlCollision* initialiserAVL(double id, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     AvlCollision* nouv = (AvlCollision*)malloc(sizeof(AvlCollision));
     if(nouv == NULL){
@@ -37,6 +45,7 @@ AvlCollision* initialiserAVL(double id, int vehicule_id, int trajet, int type, i
     return nouv;
 }
 
+//Fonction de rotation Gauche qui retourne le noeud de pivot
 AvlCollision* rotationGauche(AvlCollision* a){
     AvlCollision* pivot = a->fd;
     int eq_a = a->eq, eq_p = pivot->eq;
@@ -50,6 +59,7 @@ AvlCollision* rotationGauche(AvlCollision* a){
     return pivot;
 }
 
+//Fonction de rotation Droite qui retourne le noeud de pivot
 AvlCollision* rotationDroite(AvlCollision* a){
 
     AvlCollision* pivot = a->fg;
@@ -67,16 +77,19 @@ AvlCollision* rotationDroite(AvlCollision* a){
     return pivot;
 }
 
+//Fonction rotation droite-gauche
 AvlCollision* doubleGauche(AvlCollision* a){
     a->fd = rotationDroite(a->fd);
     return rotationGauche(a);
 }
 
+//Fonction rotation gauche-droite
 AvlCollision* doubleDroite(AvlCollision* a){
     a->fg = rotationGauche(a->fg);
     return rotationDroite(a);
 }
 
+//Fonction d'équilibre de L'AVL
 AvlCollision* equilibrerAVL(AvlCollision* a){
     if(a->eq >= 2){
         if(a->fd->eq >= 0){
@@ -98,6 +111,7 @@ AvlCollision* equilibrerAVL(AvlCollision* a){
     return a;
 }
 
+//Fonction d'insertion de chaque noeud dans l'AVL en fonction des noeuds existants
 AvlCollision* insertionAVL(AvlCollision* a, double e, int *h, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     if(a == NULL){
         *h = 1;
@@ -123,6 +137,7 @@ AvlCollision* insertionAVL(AvlCollision* a, double e, int *h, int vehicule_id, i
     return a;
 }
 
+//Fonction de lecture de fichier CSV et créer l'AVL à paritir du début
 AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
 
     int year;
@@ -139,13 +154,8 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
     int tmp2;
     int age;
     int lecture;
-    char ligne[256];
 
-    // Ignorer la ligne des titres
-    if(fgets(ligne, sizeof(ligne), f) == NULL){
-        printf("Erreur : fichier vide ou illisible\n");
-        exit(1);
-    }
+    fscanf(f, "%*[^\n]\n");
 
     while((lecture = fscanf(f, "%4d;%8d;%d;%d;%d;%d;%d;%d;%d",
           &year, &idcollision, &idvehicule, &tmp2,
@@ -173,7 +183,7 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
                          trajet, type, genre, age, gravite);
     }
 
-    if(lecture != EOF || ferror(f)){
+    if(lecture != EOF){
         printf("Erreur de lecture du fichier CSV\n");
         exit(1);
     }
@@ -181,6 +191,7 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
     return a;
 }
 
+//Fonction de calcul de la hauteur de l'AVL
 int hauteurAvl(AvlCollision* a){
     if(a == NULL){
         return -1;
@@ -188,7 +199,7 @@ int hauteurAvl(AvlCollision* a){
     return 1 + max(hauteurAvl(a->fg), hauteurAvl(a->fd));
 }
 
-// Fonction de recherche dans l'AVL
+//Fonction de recherche dans l'AVL
 AvlCollision* rechercherAVL(AvlCollision* a, double cle) {
     if (a == NULL || a->id_collision == cle) {
         return a;
@@ -203,6 +214,7 @@ AvlCollision* rechercherAVL(AvlCollision* a, double cle) {
         Fonction Vehicule
 */
 
+//Fonction qui initialise la Liste Chainée de Vehilcules et qui appelle la foction pour créer celle des Victimes
 ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     ChainonVehicule* nouv = (ChainonVehicule*)malloc(sizeof(ChainonVehicule));
     if(nouv == NULL){
@@ -217,6 +229,7 @@ ChainonVehicule* initialiserVehicule(int vehicule_id, int trajet, int type, int 
     return nouv;
 }
 
+// Fonction d'insertion des vehicules dans la liste chainée
 ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int trajet, int type, int genre, int age, int gravite){
     ChainonVehicule* courant = tete;
     ChainonVehicule* precedent = NULL;
@@ -246,6 +259,7 @@ ChainonVehicule* insertionVehicule(ChainonVehicule* tete, int vehicule_id, int t
         Fonction Victime
 */
 
+//Fonction d'initialisation de la liste Chainée de Victimes
 ChainonVictime* initialiserVictime(int type, int genre, int age, int gravite){
     ChainonVictime* nouv = (ChainonVictime*)malloc(sizeof(ChainonVictime));
     if(nouv == NULL){
@@ -261,12 +275,14 @@ ChainonVictime* initialiserVictime(int type, int genre, int age, int gravite){
     return nouv;
 }
 
+//Fonction d'insertion des Victimes dans une Pile
 ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int age, int gravite) {
     ChainonVictime* nouv = initialiserVictime(type, genre, age, gravite);
     nouv->suivant = tete;
     return nouv;
 }
 
+//Fonction de test pour afficher l'intégralité de l'AVL et des listes Chainées corr
 void afficherInfixe(AvlCollision* a){
     if(a != NULL){
         afficherInfixe(a->fg);
@@ -292,7 +308,7 @@ void afficherInfixe(AvlCollision* a){
     }
 }
 
-// Niveau 3 : Libère toute la liste des victimes d'un véhicule
+//Fonction de liberation de toute la liste des victimes d'un véhicule
 void libererVictimes(ChainonVictime* tete){
     ChainonVictime* tmp;
     while (tete != NULL) {
@@ -302,7 +318,7 @@ void libererVictimes(ChainonVictime* tete){
     }
 }
 
-// Niveau 2 : Libère toute la liste des véhicules d'un accident (et leurs victimes)
+//Fonction de liberation de toute la liste des véhicules d'un accident (et leurs victimes)
 void libererVehicules(ChainonVehicule* tete){
     ChainonVehicule* tmp;
     while (tete != NULL) {
@@ -313,22 +329,23 @@ void libererVehicules(ChainonVehicule* tete){
     }
 }
 
-// Niveau 1 : Libère tout l'AVL (parcours postfixe)
+//Fonction de liberation de tout l'AVL (avec un parcours postfixe)
 void libererAVL(AvlCollision* a){
     if (a != NULL) {
-        libererAVL(a->fg);           // 1. Sous-arbre gauche
-        libererAVL(a->fd);           // 2. Sous-arbre droit
-        libererVehicules(a->tete);   // 3. Liste des véhicules (et victimes) de cet accident
-        free(a);                     // 4. Le nœud de l'accident lui-même
+        libererAVL(a->fg);
+        libererAVL(a->fd);
+        libererVehicules(a->tete);
+        free(a);
     }
 }
 
+//Fonction vide buffer
 void viderBuffer(void){
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-
+//Fonction final d'affichage d'un noeud de l'AVL mit en paramètre
 void afficherAccident(AvlCollision* a){
 
     if(a == NULL){
@@ -368,7 +385,7 @@ void afficherAccident(AvlCollision* a){
     printf("\n");
 }
 
-// 2. Demande un entier compris entre min et max (idéal pour les choix de menu et les années)
+//Focntion de demande d'un entier compris entre min et max
 int demanderEntierBorne(const char *message, int min, int max){
 
     int valeur;
@@ -392,7 +409,7 @@ int demanderEntierBorne(const char *message, int min, int max){
 }
 
 
-// Boucle interactive appelée depuis le main
+//Fonction du menu  
 void menuCrashData(AvlCollision* a){
 
     int choix;
@@ -436,10 +453,8 @@ void menuCrashData(AvlCollision* a){
     }while(choix != 0);
 }
 
-int crashData(char nomFichier[]){
-
-    FILE* f = fopen(nomFichier, "r");
-
+//Fonction principale de crash_data
+int crashData(FILE * f){
     if(f == NULL){
         printf("Erreur d'ouverture du fichier\n");
         return 1;

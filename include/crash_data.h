@@ -64,4 +64,4 @@ void viderBuffer(void);
 int demanderEntierBorne(const char *message, int min, int max);
 void menuCrashData(AvlCollision* a);
 
-int crashData(char nomFichier[]);
+int crashData(FILE * f);
