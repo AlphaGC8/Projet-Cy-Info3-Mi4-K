@@ -1,4 +1,17 @@
 all : crashTech
+	$(info $(E)              ____----------- _____)
+	$(info $(E)\~~~~~~~~~~/~_--~~~------~~~~~     \)
+	$(info $(E) `---`\  _-~      |                   \)
+	$(info $(E)   _-~  <_         |                     \[])
+	$(info $(E) / ___     ~~--[""] |      ________-------'_)
+	$(info $(E)> /~` \    |-.   `\~~.~~~~~                _ ~ - _)
+	$(info $(E) ~|  ||\%  |       |    ~  ._                ~ _   ~ ._)
+	$(info $(E)   `_//|_%  \      |          ~  .              ~-_   /\)
+	$(info $(E)          `--__     |    _-____  /\               ~-_ \/.)
+	$(info $(E)               ~--_ /  ,/ -~-_ \ \/          _______---~/)
+	$(info $(E)                   ~~-/._<   \ \`~~~~~~~~~~~~~     ##--~/)
+	$(info $(E)                         \    $(RP) |`------##---~~~~-~  $(RP) $(RP))
+	$(info $(E)                          ~-_/_/                  ~~ ~~)
 
 main.o : src/main.c include/age_data.h include/year_data.h include/crash_data.h include/bibliotheque.h
 	gcc -o main.o -c src/main.c
