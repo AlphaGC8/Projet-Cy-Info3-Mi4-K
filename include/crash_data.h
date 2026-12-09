@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include "../include/bibliotheque.h"
 
 #define CALCUL_ID 100000000.0
 
@@ -25,7 +25,6 @@ typedef struct AvlCollision{
     struct AvlCollision *fd;
 }AvlCollision;
 
-int max(int a, int b);
 int min(int a, int b);
 int max3(int a, int b, int c);
 int min3(int a, int b, int c);
@@ -59,9 +58,9 @@ void libererVictimes(ChainonVictime* tete);
 void libererVehicules(ChainonVehicule* tete);
 void libererAVL(AvlCollision* a);
 
-void viderBuffer(void);
-
 int demanderEntierBorne(const char *message, int min, int max);
 void menuCrashData(AvlCollision* a);
+
+int crashData(FILE * f);n* a);
 
 int crashData(FILE * f);
