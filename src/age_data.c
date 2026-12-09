@@ -1,8 +1,5 @@
 #include "../include/age_data.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-   
+#include "../include/bricabrac.h"
 
 PChainon creerChainon(int age){
      Chainon* nouv = malloc(sizeof(Chainon));
@@ -189,7 +186,7 @@ static char lire_touche(void){
     }
 
     if(strchr(buf, '\n') == NULL && !feof(stdin)){
-        vide_buffer();
+        viderBuffer();
         return '?';
     }
 
@@ -216,7 +213,7 @@ static char lire_touche(void){
          if(feof(stdin) || ferror(stdin)){
             return;
          }
-        vide_buffer();
+        viderBuffer();
         }
         else{
             c = getchar();
@@ -224,7 +221,7 @@ static char lire_touche(void){
                 return;
             }
             if(c != '\n'){
-                vide_buffer();
+                viderBuffer();
                 ecart = 0;
             }
          }       
@@ -333,18 +330,7 @@ void libererListe(PChainon tete){
     }
 }
 
-
-void vide_buffer(void){
-    int c;
-
-    while((c = getchar()) != '\n' && c != EOF){
-    }
-}
-
-
-int ageData(char nomFichier[]){
-
-    FILE* f = fopen(nomFichier, "r");
+int ageData(FILE * f){
 
     if(f == NULL){
         printf("Erreur d'ouverture du fichier\n");
