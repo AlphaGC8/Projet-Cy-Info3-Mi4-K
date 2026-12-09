@@ -293,7 +293,7 @@ void afficherInfixe(AvlCollision* a){
 }
 
 // Niveau 3 : Libère toute la liste des victimes d'un véhicule
-void libererVictimes(ChainonVictime* tete) {
+void libererVictimes(ChainonVictime* tete){
     ChainonVictime* tmp;
     while (tete != NULL) {
         tmp = tete->suivant; // On sauvegarde l'adresse du suivant avant de détruire
@@ -303,7 +303,7 @@ void libererVictimes(ChainonVictime* tete) {
 }
 
 // Niveau 2 : Libère toute la liste des véhicules d'un accident (et leurs victimes)
-void libererVehicules(ChainonVehicule* tete) {
+void libererVehicules(ChainonVehicule* tete){
     ChainonVehicule* tmp;
     while (tete != NULL) {
         tmp = tete->suivant;
@@ -314,7 +314,7 @@ void libererVehicules(ChainonVehicule* tete) {
 }
 
 // Niveau 1 : Libère tout l'AVL (parcours postfixe)
-void libererAVL(AvlCollision* a) {
+void libererAVL(AvlCollision* a){
     if (a != NULL) {
         libererAVL(a->fg);           // 1. Sous-arbre gauche
         libererAVL(a->fd);           // 2. Sous-arbre droit
@@ -323,7 +323,7 @@ void libererAVL(AvlCollision* a) {
     }
 }
 
-void viderBuffer(void) {
+void viderBuffer(void){
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
@@ -338,9 +338,11 @@ void afficherAccident(AvlCollision* a){
 
     ChainonVehicule* courant = a->tete;
 
+    printf("\nID de Collision: %.0f\n", a->id_collision);
+
     while(courant != NULL){
 
-        printf("Vehicule ID: %d | Trajet: %d\n",
+        printf("\nVehicule ID: %d | Trajet: %d\n",
                courant->vehicule_id, courant->trajet);
 
         ChainonVictime* tmp = courant->tete;
@@ -382,24 +384,16 @@ int demanderEntierBorne(const char *message, int min, int max){
             if(c != '\n' && c != EOF){
                 viderBuffer();
             }
-        }
-        else{
-            if(feof(stdin) || ferror(stdin)){
-                return -1;
-            }
+        } else {
             viderBuffer();
         }
-        if(feof(stdin) || ferror(stdin)){
-            return -1;
-        }
-        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n",
-               min, max);
+        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n", min, max);
     }
 }
 
 
 // Boucle interactive appelée depuis le main
-void menuCrashData(AvlCollision* racine){
+void menuCrashData(AvlCollision* a){
 
     int choix;
     int annee;
@@ -429,7 +423,7 @@ void menuCrashData(AvlCollision* racine){
                 return;
             }
             cle = annee * CALCUL_ID + id;
-            resultat = rechercherAVL(racine, cle);
+            resultat = rechercherAVL(a, cle);
             if(resultat == NULL){
                 printf("Aucun accident trouve pour cette annee et cet identifiant.\n");
             }
@@ -444,7 +438,7 @@ void menuCrashData(AvlCollision* racine){
 
 int crashData(char nomFichier[]){
 
-    FILE* f = fopen(nomFichier, "r");
+    FILE* f = fopen(nomFichier[], "r");
 
     if(f == NULL){
         printf("Erreur d'ouverture du fichier\n");
