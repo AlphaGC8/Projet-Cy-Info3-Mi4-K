@@ -1,12 +1,14 @@
 #include "../include/main.h"
 
+// verifie qu'il y ait bien 2 element en plus de l'executable quand on execute 
+
 int main(int argc, char ** argv) {
 	if (argc < 3) {
     		printf("Erreur, passez le fichier et le mode en argument\n");
 	return 1;
 	}
 	
-	// verifie qu'il y ait bien 2 element en plus de l'executable quand on execute 
+	// erreur si on trouve pas de fichier
 	
 	FILE * f = fopen(argv[2], "r");
 	if (f == NULL) {
@@ -14,7 +16,7 @@ int main(int argc, char ** argv) {
     		return 1;
 	}
 	
-	// erreur si on trouve pas de fichier
+	// lance la fonction correspondante si le nom est bien écrit en exécutant
 	
 	if (strcmp(argv[1], "YEAR_DATA") == 0) {
 		yearData(f);
@@ -26,15 +28,13 @@ int main(int argc, char ** argv) {
 		crashData(f);
 	}
 	
-	// lance la fonction correspondante si le nom est bien écrit en exécutant
+	// si aucun des programmes n'est lancé et que les autres erreurs ne se sont pas lances, erreur
 	
 	else {
 		printf("Erreur, saisissez ./crashTech YEAR_DATA/AGE_DATA/CRASH_DATA NomDuFichier\n");
 		fclose(f);
 		return 1;
 	}
-	
-	// si aucun des programmes n'est lancé et que les autres erreurs ne se sont pas lances, erreur
 	
 	fclose(f);
 	return 0;
