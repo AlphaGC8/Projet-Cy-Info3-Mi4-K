@@ -1,0 +1,10 @@
+#include "../include/bibliotheque.h"
+
+int max(int a, int b){ 
+    return (a > b) ? a : b;
+}
+
+void viderBuffer(void){
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
