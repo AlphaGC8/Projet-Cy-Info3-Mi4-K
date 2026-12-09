@@ -10,7 +10,7 @@ void initialiser_tableau(Annee tab[]){
 		tab[i].blesseleger = 0;
 	}
 }
-
+// met toutes les valeurs du tableau à 0
 
 void charger_tableau(Annee tab[], FILE *f){
     int tmp2;
@@ -49,7 +49,7 @@ int actionMenu(Annee tab[]) {
 		}
 	} while ((strlen(rsp)!=1) || (rsp[0] != 'o' && rsp[0] != 'n'));
 	
-	// verifie si le scanf renvoie bien 1 element de 1 caractere, o ou n
+	// verifie si le scanf renvoie bien 1 element de 1 caractere, o ou n, sinon redemande
 
 	if (rsp[0]=='o') {
 		do {
@@ -63,13 +63,13 @@ int actionMenu(Annee tab[]) {
 		return 1;
 	}
 	
-	// si o verifie que l'annee saisi est bien entre 2005 et 2024 et affiche les infos
+	// si o, verifie que l'annee saisi est bien entre 2005 et 2024 et affiche les infos
 
 	else {
 		return 0;
 	}
 }
-
+// sinon, arrête le fonction
 
 void menu(Annee tab[]) {
 	int n=0;
@@ -83,6 +83,8 @@ void menu(Annee tab[]) {
 void afficherTableau(int year, Annee tab[]) {
 	printf("En %d, il y a eu : \n %d accident\n %d personnes indemnes lors d'un accident\n %d personnes tuees\n %d personnes blessees gravement\n %d personnes blesses legerement\n", year, tab[year-2005].nmbaccident, tab[year-2005].indemne, tab[year-2005].tue, tab[year-2005].blessegrave, tab[year-2005].blesseleger);
 }
+
+// affiche toutes les donnees de year_data
 
 int yearData(FILE * f){
 
@@ -102,3 +104,5 @@ int yearData(FILE * f){
 
     return 0;
 }
+
+// fonction principale appelee dans le main et appelle les differentes fonctions
