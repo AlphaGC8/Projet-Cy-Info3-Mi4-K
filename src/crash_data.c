@@ -438,7 +438,7 @@ void menuCrashData(AvlCollision* a){
 
 int crashData(char nomFichier[]){
 
-    FILE* f = fopen(nomFichier[], "r");
+    FILE* f = fopen(nomFichier, "r");
 
     if(f == NULL){
         printf("Erreur d'ouverture du fichier\n");
