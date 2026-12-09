@@ -1,8 +1,4 @@
-#ifndef AGE_DATA_H
-#define AGE_DATA_H
-
-#include <stdio.h>
-#include <stdlib.h>
+#include "../include/bibliotheque.h"
 
 typedef struct Chainon{
     int age;
@@ -28,8 +24,4 @@ void menuAgeData(PChainon tete);
 
 void libererListe(PChainon tete);
 
-int ageData(char nomFichier[]);
-
-void vide_buffer(void);
-
-#endif
+int ageData(FILE * f);
