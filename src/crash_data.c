@@ -1,11 +1,5 @@
 #include "../include/crash_data.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//Fonction qui retourne la valeur la plus grande des deux entiers entrés
-int max(int a, int b){ 
-    return (a > b) ? a : b;
-}
+#include "../include/bricabrac.h"
 
 //Fonction qui retourne la valeur la plus petite des deux entiers entrés 
 int min(int a, int b){ 
@@ -339,12 +333,6 @@ void libererAVL(AvlCollision* a){
     }
 }
 
-//Fonction vide buffer
-void viderBuffer(void){
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
-
 //Fonction final d'affichage d'un noeud de l'AVL mit en paramètre
 void afficherAccident(AvlCollision* a){
 
@@ -464,8 +452,6 @@ int crashData(FILE * f){
     AvlCollision* a = NULL;
 
     a = chargerAvl(a, f, &h);
-
-    fclose(f);
 
     printf("Hauteur de l'AVL : %d\n", hauteurAvl(a));
 
