@@ -54,13 +54,14 @@ ChainonVictime* insertionVictime(ChainonVictime* tete, int type, int genre, int 
 void afficherInfixe(AvlCollision* a);
 void afficherAccident(AvlCollision* a);
 
+
 void libererVictimes(ChainonVictime* tete);
 void libererVehicules(ChainonVehicule* tete);
 void libererAVL(AvlCollision* a);
 
+
 int demanderEntierBorne(const char *message, int min, int max);
 void menuCrashData(AvlCollision* a);
 
-int crashData(FILE * f);n* a);
 
-int crashData(FILE * f);
+int crashData(FILE * f); //67
