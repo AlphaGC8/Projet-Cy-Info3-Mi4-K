@@ -1,6 +1,7 @@
 #include "../include/year_data.h"
 #include "../include/bricabrac.h"
 
+// met toutes les valeurs du tableau à 0
 void initialiser_tableau(Annee tab[]){
 	for(int i =0; i<20; i++){
 		tab[i].nmbaccident = 0;
@@ -11,7 +12,7 @@ void initialiser_tableau(Annee tab[]){
 	}
 }
 
-
+// pour chaque annee, remplie la structure de l'annee avec les infos dont on a besoin
 void charger_tableau(Annee tab[], FILE *f){
     int tmp2;
 	int year;
@@ -36,8 +37,8 @@ void charger_tableau(Annee tab[], FILE *f){
 		}
     }
 }
-// pour chaque annee, remplie la structure de l'annee avec les infos dont on a besoin
 
+// verifie si le scanf renvoie bien 1 element de 1 caractere, o ou n, sinon redemande
 int actionMenu(Annee tab[]) {
 	char rsp[100];
 	int year;
@@ -49,7 +50,7 @@ int actionMenu(Annee tab[]) {
 		}
 	} while ((strlen(rsp)!=1) || (rsp[0] != 'o' && rsp[0] != 'n'));
 	
-	// verifie si le scanf renvoie bien 1 element de 1 caractere, o ou n
+	// si o, verifie que l'annee saisi est bien entre 2005 et 2024 et affiche les infos
 
 	if (rsp[0]=='o') {
 		do {
@@ -63,13 +64,14 @@ int actionMenu(Annee tab[]) {
 		return 1;
 	}
 	
-	// si o verifie que l'annee saisi est bien entre 2005 et 2024 et affiche les infos
+	// sinon, arrête le fonction
 
 	else {
 		return 0;
 	}
 }
 
+// appelle les actions du menu jusqu'a ce que la personne ne veuille plus d'infos
 
 void menu(Annee tab[]) {
 	int n=0;
@@ -77,12 +79,14 @@ void menu(Annee tab[]) {
 		n = actionMenu(tab);
 	} while(n!=0);
 }
-// appelle les actions du menu jusqu'a ce que la personne ne veuille plus d'infos
 
+// affiche toutes les donnees de year_data
 
 void afficherTableau(int year, Annee tab[]) {
 	printf("En %d, il y a eu : \n %d accident\n %d personnes indemnes lors d'un accident\n %d personnes tuees\n %d personnes blessees gravement\n %d personnes blesses legerement\n", year, tab[year-2005].nmbaccident, tab[year-2005].indemne, tab[year-2005].tue, tab[year-2005].blessegrave, tab[year-2005].blesseleger);
 }
+
+// fonction principale appelee dans le main et appelle les differentes fonctions
 
 int yearData(FILE * f){
 
@@ -102,3 +106,4 @@ int yearData(FILE * f){
 
     return 0;
 }
+
