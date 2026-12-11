@@ -177,10 +177,10 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
                          trajet, type, genre, age, gravite);
     }
 
-    if(lecture != EOF){
-        printf("Erreur de lecture du fichier CSV\n");
-        exit(1);
-    }
+    if(lecture != EOF || ferror(f)){
+    printf("Erreur de lecture du fichier CSV\n");
+    exit(1);
+}
 
     return a;
 }
@@ -389,10 +389,21 @@ int demanderEntierBorne(const char *message, int min, int max){
             if(c != '\n' && c != EOF){
                 viderBuffer();
             }
-        } else {
+        }
+        else{
+            if(feof(stdin) || ferror(stdin)){
+                return -1;
+            }
             viderBuffer();
         }
-        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n", min, max);
+
+        // Evite une boucle infinie en fin de saisie
+        if(feof(stdin) || ferror(stdin)){
+            return -1;
+        }
+
+        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n",
+               min, max);
     }
 }
 
