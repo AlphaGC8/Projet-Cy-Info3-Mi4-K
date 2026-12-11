@@ -13,7 +13,7 @@ all : crashTech
 	$(info $(E)                         \    $(RP) |`------##---~~~~-~  $(RP) $(RP))
 	$(info $(E)                          ~-_/_/                  ~~ ~~)
 
-main.o : src/main.c include/age_data.h include/year_data.h include/crash_data.h include/bibliotheque.h
+main.o : src/main.c include/main.h include/age_data.h include/year_data.h include/crash_data.h include/bibliotheque.h
 	gcc -o main.o -c src/main.c
 
 age_data.o : src/age_data.c include/age_data.h include/bibliotheque.h include/bricabrac.h
@@ -24,7 +24,7 @@ year_data.o : src/year_data.c include/year_data.h include/bibliotheque.h include
 
 crash_data.o : src/crash_data.c include/crash_data.h include/bibliotheque.h include/bricabrac.h
 	gcc -o crash_data.o -c src/crash_data.c
-	
+
 bricabrac.o : src/bricabrac.c include/bibliotheque.h
 	gcc -o bricabrac.o -c src/bricabrac.c
 
