@@ -161,14 +161,12 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
             printf("Erreur : annee ou identifiant invalide\n");
             exit(1);
         }
-        // Construction d'une cle unique en combinant l'annee et l'identifiant
+
         cle = year * CALCUL_ID + idcollision;
 
         if(naissance <= 0 || naissance > year ||
            year - naissance > 130){
-            
-            // -1 indique un age inconnu ou incoherent, sans supprimer la victime
-            // La valeur 0 reste un age valide            
+
             age = -1;
         }
         else{
@@ -178,11 +176,11 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
         a = insertionAVL(a, cle, h, idvehicule,
                          trajet, type, genre, age, gravite);
     }
-    // Distingue la fin normale du fichier d'une erreur de lecture
-    if(lecture != EOF || ferror(f)){
-    printf("Erreur de lecture du fichier CSV\n");
-    exit(1);
-}
+
+    if(lecture != EOF){
+        printf("Erreur de lecture du fichier CSV\n");
+        exit(1);
+    }
 
     return a;
 }
@@ -382,9 +380,7 @@ int demanderEntierBorne(const char *message, int min, int max){
     int c;
     while(1){
         printf("%s", message);
-        // Limite la lecture a huit caracteres pour eviter les entiers trop grands
         if(scanf("%8d", &valeur) == 1){
-            // Verifie que le nombre saisi n'est pas suivi d'autres caracteres
             c = getchar();
             if((c == '\n' || c == EOF) &&
                valeur >= min && valeur <= max){
@@ -393,22 +389,10 @@ int demanderEntierBorne(const char *message, int min, int max){
             if(c != '\n' && c != EOF){
                 viderBuffer();
             }
-        }
-        else{
-            // Retourne -1 en cas de fin de saisie ou d'erreur
-            if(feof(stdin) || ferror(stdin)){
-                return -1;
-            }
+        } else {
             viderBuffer();
         }
-
-        // Evite une boucle infinie en fin de saisie
-        if(feof(stdin) || ferror(stdin)){
-            return -1;
-        }
-
-        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n",
-               min, max);
+        printf("Erreur : veuillez entrer un nombre entre %d et %d.\n", min, max);
     }
 }
 
