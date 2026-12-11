@@ -1,6 +1,7 @@
 #include "../include/age_data.h"
 #include "../include/bricabrac.h"
 
+// Fonction qui cree un chainon pour un age donne et initialise ses effectifs a 0
 PChainon creerChainon(int age){
      Chainon* nouv = malloc(sizeof(Chainon));
      
@@ -20,6 +21,7 @@ PChainon creerChainon(int age){
      return nouv;
 }              
 
+// Fonction qui lit le fichier CSV et construit la liste chainee triee par age
 PChainon chargerChainon(PChainon tete, FILE* f){
 
     int annee;
@@ -67,7 +69,7 @@ PChainon chargerChainon(PChainon tete, FILE* f){
 
                 p = nouv;
             }
-
+			// Les indices du tableau commencent a 0 contrairement aux valeurs du CSV
             p->nb[genre - 1][role - 1]++;
         }
     }
@@ -80,9 +82,13 @@ PChainon chargerChainon(PChainon tete, FILE* f){
     return tete;
 }
 
-
+// Fonction qui recherche un age dans la liste chainee
+// Si l'age n'existe pas, elle retourne le chainon precedent pour permettre son insertion
 PChainon rechercherChainon(PChainon tete, int age, int* n){
+	
       PChainon p = tete;
+	
+	// n indique si l'age recherche existe deja dans la liste
       *n = 0;
 
       if(tete == NULL || age < tete->age) return NULL;
@@ -93,6 +99,7 @@ PChainon rechercherChainon(PChainon tete, int age, int* n){
                   return p;
             }
 
+		    // Retourne la position d'insertion pour eviter un second parcours
             if(p->suivant == NULL || p->suivant->age > age){
                   return p;
             }
@@ -102,6 +109,7 @@ PChainon rechercherChainon(PChainon tete, int age, int* n){
       return NULL;
 }
 
+// Fonction qui calcule le pourcentage d'un effectif par rapport a l'effectif total
 float pourcentage(int partie, int total){
       if(total == 0){
             return 0;
@@ -109,8 +117,10 @@ float pourcentage(int partie, int total){
       return ((float) partie / total)*100;
 }
 
+// Fonction qui calcule l'effectif d'un chainon selon les filtres de genre et de role
 int effectif(PChainon p, int filtre1, int filtre2){
       int nb = 0;
+	  // Un filtre egal a 0 permet de selectionner toutes les categories
       for(int i = 0; i<2;i++){
          for(int j =0; j<3;j++){
             if((i == filtre1 - 1 || filtre1 == 0) && (j == filtre2 -1 || filtre2 == 0)){
@@ -121,6 +131,7 @@ int effectif(PChainon p, int filtre1, int filtre2){
       return nb;
 }
 
+// Fonction qui affiche la pyramide des ages par tranches selon les filtres selectionnes
 void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
    PChainon p = tete;
    int total = 0;
@@ -159,8 +170,10 @@ void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
       }
       pourcent = pourcentage(nombre, total);
       printf("%3d - %3d ans : %6.2f %% ", debut, fin, pourcent);
+	  // Permet de limiter l'affichage a 50 dieses avec un arrondi
       int barre = (int)(pourcent / 2 + 0.5);
 
+	  // Affiche au moins un diese si l'effectif est non nul
       if(nombre > 0 && barre == 0){
           barre = 1;
       }
@@ -173,32 +186,27 @@ void afficherChainon(PChainon tete, int filtre1, int filtre2, int ecart){
    }
 }
 
-//reprise de sujet de Ping1
+// Reprise du sujet de Ping1
 // Utilise fgets (pas _getch) car ici on veut que l'utilisateur voie ce qu'il tape
+// Fonction qui recupere et verifie la saisie d'un caractere dans le menu
 static char lire_touche(void){
-
     char buf[8];
-
     printf("\nEntrez votre choix : ");
-
     if(fgets(buf, sizeof(buf), stdin) == NULL){
         return '0';
     }
-
     if(strchr(buf, '\n') == NULL && !feof(stdin)){
         viderBuffer();
         return '?';
     }
-
     if(buf[0] == '\n' ||
        (buf[1] != '\n' && buf[1] != '\0')){
         return '?';
     }
-
     return buf[0];
 }
 
-
+// Fonction qui permet a l'utilisateur de choisir l'ecart d'age et les statistiques souhaitees
  void menuAgeData(PChainon tete){
 
     char choix;
@@ -206,6 +214,7 @@ static char lire_touche(void){
     int ecart;
     int c;
 
+	 // Redemande un ecart d'age tant que la saisie est invalide
      do {
        printf("Entrez l'ecart d'age (1 a 200) : ");
        ecart = 0;
@@ -300,7 +309,6 @@ static char lire_touche(void){
 		 		printf("Role invalide\n");
 		 	}
 		 } while (filtre2<0 || filtre2 >3);
-
                 afficherChainon(tete, filtre1, filtre2, ecart);
                 
                 break;
@@ -312,39 +320,28 @@ static char lire_touche(void){
             default:
                 printf("Choix invalide\n");
         }
-
     }while(choix != '0');
 }
 
+// Fonction qui libere la memoire allouee a chaque chainon de la liste
 void libererListe(PChainon tete){
-
     PChainon p;
-
     while(tete != NULL){
-
         p = tete->suivant;
-
         free(tete);
-
         tete = p;
     }
 }
 
-int ageData(FILE * f){
-
+// Fonction principale de AGE_DATA qui charge les donnees, lance le menu et libere la liste
+int ageData(FILE* f){
     if(f == NULL){
         printf("Erreur d'ouverture du fichier\n");
         return 1;
     }
-
     PChainon tete = NULL;
-
     tete = chargerChainon(tete, f);
-
-    fclose(f);
-
     menuAgeData(tete);
-
     libererListe(tete);
 
     return 0;
