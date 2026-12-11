@@ -166,7 +166,8 @@ AvlCollision* chargerAvl(AvlCollision* a, FILE* f, int* h){
 
         if(naissance <= 0 || naissance > year ||
            year - naissance > 130){
-
+            // -1 indique un age inconnu ou incoherent, sans supprimer la victime
+            // La valeur 0 reste un age valide  
             age = -1;
         }
         else{
@@ -427,6 +428,7 @@ void menuCrashData(AvlCollision* a){
             if(id == -1){
                 return;
             }
+            // Utilisation d'un double pour créer l'id clé que l'utilisateur recherche
             cle = annee * CALCUL_ID + id;
             resultat = rechercherAVL(a, cle);
             if(resultat == NULL){
