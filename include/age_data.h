@@ -2,6 +2,7 @@
 
 typedef struct Chainon{
     int age;
+    // Tableau des effectifs : 2 genres et 3 roles
     int nb[2][3];
     struct Chainon* suivant;
 } Chainon;
