@@ -3,7 +3,7 @@
 // verifie qu'il y ait bien 2 element en plus de l'executable quand on execute 
 
 int main(int argc, char ** argv) {
-	if (argc < 3) {
+	if (argc != 3) {
     		printf("Erreur, passez le fichier et le mode en argument\n");
 	return 1;
 	}
