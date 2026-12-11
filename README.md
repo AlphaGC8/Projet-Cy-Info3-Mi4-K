@@ -4,18 +4,6 @@ Projet informatique du 3e semestre du cycle préparatoire de CY Tech.
 
 Ce programme `crashTech` permet d'établir une analyse un fichier CSV d'accidents de la route (années 2005 à 2024) et propose trois modes d'analyse.
 
----
-
-## Sommaire
-
-1. [Structure du projet](#structure-du-projet)
-2. [Compilation et exécution sous Windows](#compilation-et-exécution-sous-windows)
-3. [Compilation et exécution sous Linux](#compilation-et-exécution-sous-linux)
-4. [Utilisation](#utilisation)
-5. [Nettoyage](#nettoyage)
-
----
-
 ## Structure du projet
 
 ```
@@ -50,8 +38,8 @@ mingw32-make
 Autres exemples :
 
 ```bat
-.\crashTech.exe YEAR_DATA data\big\cy_crash_tech_big_shuffled.csv
-.\crashTech.exe AGE_DATA  data\small\cy_crash_tech_small_sorted.csv
+.\crashTech.exe YEAR_DATA cy_crash_tech_big_shuffled.csv
+.\crashTech.exe AGE_DATA  cy_crash_tech_small_sorted.csv
 ```
 
 ---
@@ -92,6 +80,7 @@ Les deux arguments sont obligatoires, dans cet ordre. Le mode s'écrit **en maju
 | `AGE_DATA`   | Répartition des personnes impliquées par tranche d'âge. Menu : statistiques par genre, par rôle (conducteur, passager, piéton), ou avec filtres et écart d'âge au choix (1 à 200). |
 | `CRASH_DATA` | Recherche d'un accident précis à partir de son année (2005 à 2024) et de son numéro `collision_id`. Les données sont chargées dans un arbre AVL, dont la hauteur est affichée au démarrage. |
 
+
 ### Exemple avec `CRASH_DATA`
 
 ```
@@ -104,48 +93,3 @@ Votre choix : 1
 Annee de l'accident (2005-2024) : 2005
 Numero collision_id : 1
 ```
-
-### Messages d'erreur possibles
-
-| Message | Cause |
-|---------|-------|
-| `Erreur, passez le fichier et le mode en argument` | Il manque un argument. |
-| `Erreur, pas de fichier trouvé` | Le chemin du fichier CSV est incorrect. |
-| `Erreur, saisissez ./crashTech YEAR_DATA/AGE_DATA/CRASH_DATA NomDuFichier` | Le nom du mode est mal écrit. |
-
----
-
-
-## Nettoyage
-
-Pour supprimer l'exécutable et les fichiers objets (`.o`) :
-
-**Linux**
-
-```bash
-make clean
-```
-
-**Windows**
-
-La cible `clean` du Makefile utilise la commande `rm`, absente de `cmd` et de PowerShell. Deux solutions :
-
-```bat
-:: Option 1 : depuis Git Bash ou MSYS2
-mingw32-make clean
-
-:: Option 2 : depuis cmd
-del /Q *.o crashTech.exe
-```
-
----
-
-## Erreurs fréquentes
-
-| Problème | Solution |
-|----------|----------|
-| `mingw32-make n'est pas reconnu` | Ajouter le dossier `bin` de MinGW au `PATH` Windows, puis rouvrir le terminal. |
-| `'crashTech.exe' n'est pas reconnu` (PowerShell) | Écrire `.\crashTech.exe` avec le `.\` devant. |
-| `Erreur, pas de fichier trouvé` | Vérifier le chemin : `\` sous Windows, `/` sous Linux, et lancer la commande depuis la racine du projet. |
-| `./crashTech: Permission denied` (Linux) | `chmod +x crashTech` |
-| `make: gcc: command not found` | Installer `build-essential` (voir Prérequis). |
