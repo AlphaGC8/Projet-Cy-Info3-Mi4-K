@@ -11,14 +11,13 @@ Projet-Cy-Info3-Mi4-K/
 ├── Makefile
 ├── README.md
 ├── include/        # fichiers d'en-tête(.h)
-
 └── src/            # fichiers sources (.c)
     ├── main.c
     ├── year_data.c
     ├── age_data.c
     ├── crash_data.c
     └── bricabrac.c
-́
+
 ```
 
 ---
