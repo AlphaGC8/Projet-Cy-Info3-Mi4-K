@@ -10,18 +10,21 @@ Ce programme `crashTech` permet d'établir une analyse un fichier CSV d'accident
 Projet-Cy-Info3-Mi4-K/
 ├── Makefile
 ├── README.md
-├── include/        # fichiers d'en-tête (.h)
-├── src/            # fichiers sources (.c)
-│   ├── main.c
-│   ├── year_data.c
-│   ├── age_data.c
-│   ├── crash_data.c
-│   └── bricabrac.c
-└── data/
-    ├── big/        # gros jeux de données
-    └── small/      # petits jeux de données pour les tests
-```
+├── include/        # fichiers d'en-tête(.h)
 
+└── src/            # fichiers sources (.c)
+    ├── main.c
+    ├── year_data.c
+    ├── age_data.c
+    ├── crash_data.c
+    └── bricabrac.c
+
+Hello desole pour la reponse tardive
+Honnetement je me sens con d’avoir fais ça jeudi
+Je n’avais pas refléchie sur les repercutions que ca aller engendrer.
+J’y ai reflechi toute la journée et je regrette amerment d’avoir envoyer le message
+Je m’excuse vraiment pour se que ca t’as fais
+Est ce que tu me laisses une seconde chance
 ---
 ## Compilation et exécution sous Windows
 
