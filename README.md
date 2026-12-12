@@ -20,12 +20,7 @@ Projet-Cy-Info3-Mi4-K/
     └── bricabrac.c
 ́
 ```
-Hello desole pour la reponse tardive
-Honnetement je me sens con d’avoir fais ça jeudi
-Je n’avais pas refléchie sur les repercutions que ca aller engendrer.
-J’y ai reflechi toute la journée et je regrette amerment d’avoir envoyer le message
-Je m’excuse vraiment pour se que ca t’as fais
-Est ce que tu me laisses une seconde chance
+
 ---
 ## Compilation et exécution sous Windows
 
